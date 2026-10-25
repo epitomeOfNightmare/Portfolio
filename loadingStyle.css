@@ -1,0 +1,338 @@
+
+:root {
+    --background: #090b10;
+    --text: #f4f6fa;
+    --muted: #8d98aa;
+    --accent: #75e7d0;
+    --bar-background: #202735;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+
+.boot-screen {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* SECTION 1: Identity */
+
+.identity {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.identity-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.identity-name {
+    color: var(--text);
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
+    transition: opacity 300ms ease;
+}
+
+/* SECTION 2: Single changing message */
+
+.system-log {
+    min-height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    padding: 8px 0 0;
+}
+
+#system-message {
+    margin: 0;
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    transition: opacity 200ms ease;
+}
+
+/* SECTION 3: Fake loading bar */
+
+.loading-section {
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.loading-info,
+.loading-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.loading-info {
+    color: var(--muted);
+}
+
+#loading-percent {
+    color: var(--accent);
+}
+
+.loading-track {
+    width: 100%;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--bar-background);
+}
+
+.loading-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    box-shadow: 0 0 12px #75e7d055;
+    transition: width 80ms linear;
+}
+
+.loading-footer {
+    color: #647086;
+}
+
+.system-log {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#system-message {
+    width: 100%;
+    text-align: center;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+    .identity {
+        min-height: 130px;
+    }
+
+    .identity-name {
+        letter-spacing: 2px;
+    }
+
+    .system-log {
+        min-height: 52px;
+    }
+
+    .loading-section {
+        margin-top: 32px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+
+/* =========================================
+   GLITCH EFFECT: NAME -> ALIAS
+========================================= */
+
+.identity-name {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    will-change: transform, opacity;
+}
+
+/* Two offset copies of the text create the RGB-like glitch. */
+
+.identity-name.identity-glitch::before,
+.identity-name.identity-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+.identity-name.identity-glitch::before {
+    color: #ff4568;
+    clip-path: inset(0 0 55% 0);
+    animation: identity-glitch-top 180ms steps(2, end) infinite;
+}
+
+.identity-name.identity-glitch::after {
+    color: #75e7d0;
+    clip-path: inset(45% 0 0 0);
+    animation: identity-glitch-bottom 240ms steps(2, end) infinite;
+}
+
+.identity-name.identity-glitch {
+    animation: identity-glitch-main 120ms steps(2, end) infinite;
+}
+
+@keyframes identity-glitch-main {
+    0%   { transform: translate(0); }
+    25%  { transform: translate(-3px, 1px) skewX(2deg); }
+    50%  { transform: translate(3px, -1px) skewX(-2deg); }
+    75%  { transform: translate(-1px, 2px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes identity-glitch-top {
+    0%   { transform: translate(-4px, -1px); }
+    50%  { transform: translate(4px, 1px); }
+    100% { transform: translate(-2px, 0); }
+}
+
+@keyframes identity-glitch-bottom {
+    0%   { transform: translate(3px, 1px); }
+    50%  { transform: translate(-4px, -1px); }
+    100% { transform: translate(2px, 0); }
+}
+
+
+/* =========================================
+   GLITCH EFFECT: BOOT SCREEN -> GAME
+========================================= */
+
+.boot-screen {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Colored interference across the whole screen. */
+
+.boot-screen.glitching::before,
+.boot-screen.glitching::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    inset: -12px;
+    pointer-events: none;
+}
+
+.boot-screen.glitching::before {
+    background: #ff315522;
+    mix-blend-mode: screen;
+    animation: screen-glitch-red 160ms steps(2, end) infinite;
+}
+
+.boot-screen.glitching::after {
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        #75e7d018 4px,
+        transparent 5px
+    );
+    animation: screen-glitch-scan 100ms steps(2, end) infinite;
+}
+
+.boot-screen.glitching {
+    animation: screen-glitch-main 180ms steps(2, end) infinite;
+}
+
+@keyframes screen-glitch-main {
+    0% {
+        transform: translate(0);
+        filter: none;
+    }
+    20% {
+        transform: translate(-5px, 2px) skewX(1deg);
+        filter: contrast(1.5);
+    }
+    40% {
+        transform: translate(4px, -2px);
+        filter: hue-rotate(35deg);
+    }
+    60% {
+        transform: translate(-2px, 1px) skewX(-2deg);
+        filter: contrast(2);
+    }
+    80% {
+        transform: translate(5px, 0);
+        filter: hue-rotate(-35deg);
+    }
+    100% {
+        transform: translate(0);
+        filter: none;
+    }
+}
+
+@keyframes screen-glitch-red {
+    0% {
+        transform: translateX(-8px);
+        clip-path: inset(10% 0 75% 0);
+    }
+    30% {
+        transform: translateX(8px);
+        clip-path: inset(45% 0 40% 0);
+    }
+    60% {
+        transform: translateX(-4px);
+        clip-path: inset(75% 0 10% 0);
+    }
+    100% {
+        transform: translateX(0);
+        clip-path: inset(20% 0 60% 0);
+    }
+}
+
+@keyframes screen-glitch-scan {
+    0%   { transform: translateY(-3px); opacity: 0.3; }
+    50%  { transform: translateY(3px); opacity: 0.8; }
+    100% { transform: translateY(0); opacity: 0.4; }
+}
+
+/* Respect reduced-motion preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+    .identity-name.identity-glitch,
+    .identity-name.identity-glitch::before,
+    .identity-name.identity-glitch::after,
+    .boot-screen.glitching,
+    .boot-screen.glitching::before,
+    .boot-screen.glitching::after {
+        animation-duration: 0.5s;
+        animation-iteration-count: 2;
+    }
+}

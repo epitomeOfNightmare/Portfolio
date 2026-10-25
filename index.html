@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialization</title>
+    <link rel="stylesheet" href="loadingStyle.css">
+    <script src="loadingScript.js" defer></script>
+</head>
+<body>
+    <main class="boot-screen">
+
+        <!-- SECTION 1: Identity -->
+        <section class="identity" id="identity">
+            <span class="identity-label">IDENTITY NOT FOUND</span>
+
+            <div class="identity-name" id="identity-name">
+                YOUR NAME
+            </div>
+        </section>
+
+        <!-- SECTION 2: One message at a time -->
+        <section class="system-log" aria-live="polite">
+            <p id="system-message">Initializing...</p>
+        </section>
+
+        <!-- SECTION 3: Fake loading bar -->
+        <section class="loading-section">
+            <div class="loading-info">
+                <span>INITIALIZATION</span>
+                <span id="loading-percent">0%</span>
+            </div>
+
+            <div
+                class="loading-track"
+                role="progressbar"
+                aria-label="Simulated initialization"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="loading-progress"
+            >
+                <div
+                    class="loading-fill"
+                    id="loading-fill"
+                ></div>
+            </div>
+
+            <div class="loading-footer">
+                <span id="loading-status">PLEASE WAIT</span>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
