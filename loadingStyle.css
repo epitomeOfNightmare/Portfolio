@@ -157,19 +157,6 @@ body {
     }
 }
 
-/* Respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-    }
-}
-
-
-
-
 /* =========================================
    GLITCH EFFECT: NAME -> ALIAS
 ========================================= */
@@ -229,110 +216,150 @@ body {
     100% { transform: translate(2px, 0); }
 }
 
-
 /* =========================================
-   GLITCH EFFECT: BOOT SCREEN -> GAME
+   RESPECT REDUCED-MOTION PREFERENCES
 ========================================= */
 
-.boot-screen {
-    position: relative;
-    isolation: isolate;
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
 }
 
-/* Colored interference across the whole screen. */
 
-.boot-screen.glitching::before,
-.boot-screen.glitching::after {
-    content: "";
-    position: absolute;
-    z-index: 5;
-    inset: -12px;
+/* =========================================
+   ENDING AREA: LOADING -> CHOICES
+========================================= */
+
+.ending-area {
+    display: grid;
+    position: relative;
+    width: 100%;
+    min-height: 72px;
+    margin-top: 44px;
+}
+
+.loading-section,
+.choice-section {
+    grid-area: 1 / 1;
+    width: 100%;
+    align-self: center;
+}
+
+/* Loading bar */
+
+.loading-section {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 500ms ease;
+}
+
+.loading-section.fade-out {
+    opacity: 0;
     pointer-events: none;
 }
 
-.boot-screen.glitching::before {
-    background: #ff315522;
-    mix-blend-mode: screen;
-    animation: screen-glitch-red 160ms steps(2, end) infinite;
+/* Choice section */
+
+.choice-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+
+    transition:
+        opacity 700ms ease,
+        transform 700ms ease,
+        visibility 700ms;
 }
 
-.boot-screen.glitching::after {
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 3px,
-        #75e7d018 4px,
-        transparent 5px
-    );
-    animation: screen-glitch-scan 100ms steps(2, end) infinite;
+.choice-section.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
-.boot-screen.glitching {
-    animation: screen-glitch-main 180ms steps(2, end) infinite;
+/* Buttons */
+
+/* Heading above buttons */
+.choice-heading {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    color: var(--accent);
 }
 
-@keyframes screen-glitch-main {
-    0% {
-        transform: translate(0);
-        filter: none;
-    }
-    20% {
-        transform: translate(-5px, 2px) skewX(1deg);
-        filter: contrast(1.5);
-    }
-    40% {
-        transform: translate(4px, -2px);
-        filter: hue-rotate(35deg);
-    }
-    60% {
-        transform: translate(-2px, 1px) skewX(-2deg);
-        filter: contrast(2);
-    }
-    80% {
-        transform: translate(5px, 0);
-        filter: hue-rotate(-35deg);
-    }
-    100% {
-        transform: translate(0);
-        filter: none;
-    }
+.choice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
 }
 
-@keyframes screen-glitch-red {
-    0% {
-        transform: translateX(-8px);
-        clip-path: inset(10% 0 75% 0);
-    }
-    30% {
-        transform: translateX(8px);
-        clip-path: inset(45% 0 40% 0);
-    }
-    60% {
-        transform: translateX(-4px);
-        clip-path: inset(75% 0 10% 0);
-    }
-    100% {
-        transform: translateX(0);
-        clip-path: inset(20% 0 60% 0);
-    }
+
+.choice-button {
+    flex: 1;
+    max-width: 220px;
+    padding: 16px 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    text-decoration: none;
+
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease,
+        box-shadow 200ms ease;
 }
 
-@keyframes screen-glitch-scan {
-    0%   { transform: translateY(-3px); opacity: 0.3; }
-    50%  { transform: translateY(3px); opacity: 0.8; }
-    100% { transform: translateY(0); opacity: 0.4; }
+.choice-button:hover {
+    background: var(--accent);
+    color: var(--background);
+    box-shadow: 0 0 15px #75e7d055;
 }
+/* Mobile */
 
-/* Respect reduced-motion preferences. */
+@media (max-width: 480px) {
+    .ending-area {
+        margin-top: 32px;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    .identity-name.identity-glitch,
-    .identity-name.identity-glitch::before,
-    .identity-name.identity-glitch::after,
-    .boot-screen.glitching,
-    .boot-screen.glitching::before,
-    .boot-screen.glitching::after {
-        animation-duration: 0.5s;
-        animation-iteration-count: 2;
+    .choice-section {
+        gap: 10px;
+    }
+
+    .choice-button {
+        padding: 14px 8px;
+        font-size: 10px;
+        letter-spacing: 1px;
     }
 }

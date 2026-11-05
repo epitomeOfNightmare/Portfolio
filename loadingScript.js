@@ -5,17 +5,16 @@
 
 const CONFIG = {
     // Identity settings
-    name: "YOUR NAME",
-    alias: "YOUR ALIAS",
+    name: "Sean",
+    alias: "Solist",
     welcomeMessage: "WELCOME TO MY PORTFOLIO",
     welcomeDurationMs: 2200,
-    transitionDurationMs: 800,
 
     // Change from name to alias at this percentage.
-    identityChangeAt: 65,
+    identityChangeAt: 50,
 
     // Time between messages, in milliseconds.
-    messageIntervalMs: 1600,
+    messageIntervalMs: 750,
 
     // Messages replace one another.
     messages: [
@@ -39,27 +38,27 @@ const CONFIG = {
     checkpoints: [
         {
             progress: 12,
-            durationMs: 1200,
+            durationMs: 800,
             status: "INITIALIZING"
         },
         {
             progress: 20,
-            durationMs: 2600,
+            durationMs: 600,
             status: "LOADING DATA"
         },
         {
             progress: 35,
-            durationMs: 1800,
+            durationMs: 1000,
             status: "SYNCHRONIZING"
         },
         {
             progress: 85,
-            durationMs: 3200,
+            durationMs: 1000,
             status: "VERIFYING"
         },
         {
             progress: 100,
-            durationMs: 2200,
+            durationMs: 1500,
             status: "COMPLETE"
         }
     ]
@@ -87,38 +86,44 @@ const statusElement =
 
 const progressElement =
     document.getElementById("loading-progress");
+    
+const loadingSection =
+    document.getElementById("loading-section");
+
+const choiceSection =
+    document.getElementById("choice-section");
 
 
 /* =========================================
-   IDENTITY
+   IDENTITY CHANGE
 ========================================= */
 
-let aliasShown = false;
+let currentIdentity = CONFIG.name;
 
-identityElement.textContent = CONFIG.name;
-identityElement.dataset.text = CONFIG.name;
+function changeIdentity(target) {
+    if (currentIdentity === target) return Promise.resolve();
 
-function showAlias() {
-    if (aliasShown) return;
+    currentIdentity = target;
 
-    aliasShown = true;
-
-    // Start glitching while the original name is visible.
-    identityElement.dataset.text = CONFIG.name;
+    identityElement.dataset.text = identityElement.textContent;
     identityElement.classList.add("identity-glitch");
 
-    // Swap to the alias partway through the effect.
-    setTimeout(() => {
-        identityElement.textContent = CONFIG.alias;
-        identityElement.dataset.text = CONFIG.alias;
-    }, 350);
+    return new Promise(resolve => {
 
-    // End the effect after the alias has appeared.
-    setTimeout(() => {
-        identityElement.classList.remove("identity-glitch");
-    }, 850);
+        // Change identity halfway through the glitch.
+        setTimeout(() => {
+            identityElement.textContent = target;
+            identityElement.dataset.text = target;
+        }, 350);
+
+        // End the glitch.
+        setTimeout(() => {
+            identityElement.classList.remove("identity-glitch");
+            resolve();
+        }, 850);
+
+    });
 }
-
 
 
 /* =========================================
@@ -179,12 +184,11 @@ function setProgress(value) {
         Math.floor(progress)
     );
 
-    // Change the identity at the configured checkpoint.
     if (
-        !aliasShown &&
+        currentIdentity === CONFIG.name &&
         progress >= CONFIG.identityChangeAt
     ) {
-        showAlias();
+        changeIdentity(CONFIG.alias);
     }
 }
 
@@ -234,40 +238,27 @@ async function runLoadingSequence() {
     statusElement.textContent = "INITIALIZATION COMPLETE";
 }
 
-async function showWelcomeAndEnterGame() {
-    // Stop the rotating system messages.
+async function showCompletionChoices() {
+
     clearInterval(messageTimer);
 
-    const bootScreen = document.querySelector(".boot-screen");
-
-    // Clear the identity while preparing the welcome message.
-    identityElement.style.opacity = "0";
+    // Start identity change and loading fade simultaneously.
     messageElement.style.opacity = "0";
-    statusElement.textContent = "";
 
-    await new Promise(resolve => setTimeout(resolve, 300));
+    const identityPromise = changeIdentity(CONFIG.name);
 
-    identityElement.textContent = "";
+    loadingSection.classList.add("fade-out");
+
+    // Wait for identity glitch to finish.
+    await identityPromise;
+
+    // Display welcome message.
     messageElement.textContent = CONFIG.welcomeMessage;
-
     messageElement.style.opacity = "1";
 
-    // Keep the welcome message visible.
-    await new Promise(resolve =>
-        setTimeout(resolve, CONFIG.welcomeDurationMs)
-    );
-
-    // Trigger the full-screen glitch.
-    bootScreen.classList.add("glitching");
-
-    await new Promise(resolve =>
-        setTimeout(resolve, CONFIG.transitionDurationMs)
-    );
-
-    // Enter the main game.
-    window.location.href = "game.html";
+    // Reveal buttons.
+    choiceSection.classList.add("visible");
 }
-
 
 
 /* =========================================
@@ -277,5 +268,5 @@ async function showWelcomeAndEnterGame() {
 const messageTimer = startMessages();
 
 runLoadingSequence().then(() => {
-    showWelcomeAndEnterGame();
+    showCompletionChoices();
 });

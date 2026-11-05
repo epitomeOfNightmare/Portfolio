@@ -16,7 +16,7 @@
             <span class="identity-label">IDENTITY NOT FOUND</span>
 
             <div class="identity-name" id="identity-name">
-                YOUR NAME
+                Sean
             </div>
         </section>
 
@@ -25,32 +25,55 @@
             <p id="system-message">Initializing...</p>
         </section>
 
-        <!-- SECTION 3: Fake loading bar -->
-        <section class="loading-section">
-            <div class="loading-info">
-                <span>INITIALIZATION</span>
-                <span id="loading-percent">0%</span>
-            </div>
+        <div class="ending-area">
 
-            <div
-                class="loading-track"
-                role="progressbar"
-                aria-label="Simulated initialization"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
-                id="loading-progress"
-            >
+            <section class="loading-section" id="loading-section">
+                <div class="loading-info">
+                    <span>INITIALIZATION</span>
+                    <span id="loading-percent">0%</span>
+                </div>
+
                 <div
-                    class="loading-fill"
-                    id="loading-fill"
-                ></div>
-            </div>
+                    class="loading-track"
+                    role="progressbar"
+                    aria-label="Simulated initialization"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="loading-progress"
+                >
+                    <div
+                        class="loading-fill"
+                        id="loading-fill"
+                    ></div>
+                </div>
 
-            <div class="loading-footer">
-                <span id="loading-status">PLEASE WAIT</span>
-            </div>
-        </section>
+                <div class="loading-footer">
+                    <span id="loading-status">PLEASE WAIT</span>
+                </div>
+            </section>
+
+            <section class="choice-section" id="choice-section">
+
+                <p class="choice-heading">
+                    How would you like to view my Portfolio
+                </p>
+
+                <div class="choice-buttons">
+
+                    <a href="simplified.html" class="choice-button">
+                        Standard
+                    </a>
+
+                    <a href="gamified.html" class="choice-button">
+                        Gamified
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>  
 
     </main>
 </body>
