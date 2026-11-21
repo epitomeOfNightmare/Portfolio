@@ -1,16 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio Game</title>
-    <link rel="stylesheet" href="game.css">
-    <script src="game.js" defer></script>
+
+    <title>Home | Solist</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/simplified.css">
+
+    <!-- JavaScript -->
+    <script src="JS/simplified.js" defer></script>
 </head>
+
 <body>
-    <main id="game">
-        <h1>WELCOME</h1>
-        <p>The game begins here.</p>
-    </main>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <!-- Website Logo -->
+        <a href="simplified.html" class="logo">SOLIST</a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li>
+                <a href="simplified.html" class="active">Home</a>
+            </li>
+
+            <li>
+                <a href="simplified_games.html">Games</a>
+            </li>
+
+            <li>
+                <a href="simplified_about.html">About Me</a>
+            </li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main id="simplified">
+
+<!-- INTRODUCTION SEGMENT -->
+<section class="segment"
+         style="--segment-bg: rgba(20, 25, 35, 0.85);">
+
+    <!-- Background Media -->
+    <div class="segment-background"
+         data-rotate="true"
+         data-images='[
+            "Assets/Images/circuit_board.jpg",
+            "Assets/Images/intro2.png",
+            "Assets/Images/circuit_board.jpg"
+         ]'>
+
+        <img src="Assets/Images/circuit_board.jpg"
+             class="background-image"
+             alt="Introduction background">
+
+    </div>
+
+    <!-- Dark Overlay -->
+    <div class="segment-overlay"></div>
+
+    <!-- Segment Content -->
+    <div class="segment-content">
+
+        <div class="intro-text">
+
+            <h1>HI, welcome to Sean's Portfolio</h1>
+
+            <p>
+                I am a game developer, focusing on programming.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- EXAMPLE SECOND SEGMENT -->
+    <section class="segment" style="--segment-bg: rgba(10, 15, 25, 0.8);">
+
+        <div class="segment-content">
+
+            <div class="segment-text">
+
+                <h2>MY WORK</h2>
+
+                <p>
+                    This is where I will introduce
+                    my projects and creations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
 </body>
 </html>

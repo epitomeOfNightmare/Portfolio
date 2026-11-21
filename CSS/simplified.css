@@ -1,0 +1,410 @@
+
+/* ==============================
+   GENERAL RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   BODY
+============================== */
+
+body {
+    min-height: 100vh;
+    background-color: black;
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    position: relative;
+}
+
+
+/* ==============================
+   CIRCUIT BOARD BACKGROUND
+============================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: url("../Assets/Images/circuit_board.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.2;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 50px;
+
+    width: 100%;
+
+    /* Black to transparent gradient */
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.8) 50%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+
+
+/* ==============================
+   WEBSITE LOGO
+============================== */
+
+.logo {
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   NAVIGATION LINKS
+============================== */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+
+/* Individual Links */
+
+.nav-links a {
+    color: #aaaaaa;
+
+    font-size: 16px;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+
+/* Hover Effect */
+
+.nav-links a:hover {
+    color: white;
+}
+
+
+/* Active Page */
+
+.nav-links a.active {
+    color: white;
+    font-weight: bold;
+}
+
+
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+#simplified {
+    width: 100%;
+    padding: 30px 0;
+}
+
+
+/* ==============================
+   INDIVIDUAL SEGMENTS
+============================== */
+
+
+/* ==============================
+   SEGMENT
+============================== */
+
+.segment {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 450px;
+
+    margin: 40px 0;
+    padding: 80px 8%;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   BACKGROUND IMAGE
+============================== */
+
+/* Background Image Container */
+.segment-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Background Image */
+.background-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 1;
+
+    transition: opacity 0.8s ease;
+}
+
+/* Image Transition */
+.background-image.fade-out {
+    opacity: 0;
+}
+
+/* Black Overlay */
+.segment-overlay {
+    position: absolute;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.60);
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+/* Content Above Everything */
+.segment-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+}
+
+.intro-text {
+    max-width: 550px;
+    text-align: left;
+}
+
+.intro-text h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.intro-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #cccccc;
+}
+
+
+
+/* Segment Background */
+
+.segment::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: var(--segment-bg, rgba(20, 20, 20, 0.8));
+
+    filter: blur(12px);
+
+    z-index: -1;
+
+    /* Fade the top and bottom edges */
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 12%,
+        black 88%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 12%,
+        black 88%,
+        transparent 100%
+    );
+}
+
+
+/* ==============================
+   SEGMENT CONTENT
+============================== */
+
+.segment-content {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+/* ==============================
+   TEXT
+============================== */
+
+.intro-text,
+.segment-text {
+    flex: 1;
+
+    text-align: left;
+}
+
+.intro-text h1,
+.segment-text h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+
+    color: white;
+}
+
+.intro-text p,
+.segment-text p {
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: #cccccc;
+}
+
+
+/* ==============================
+   MEDIA DISPLAY
+============================== */
+
+.segment-media {
+    flex: 1;
+
+    max-width: 550px;
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+
+/* Images */
+
+.media-image {
+    display: block;
+
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+
+    opacity: 1;
+
+    transition: opacity 0.8s ease;
+}
+
+
+/* Image Transition */
+
+.media-image.fade-out {
+    opacity: 0;
+}
+
+
+/* Videos */
+
+.media-video {
+    display: block;
+
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+
+    .segment {
+        padding: 60px 25px;
+    }
+
+    .segment-content {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 30px;
+    }
+
+    .intro-text h1,
+    .segment-text h2 {
+        font-size: 28px;
+    }
+
+    .segment-media {
+        max-width: 100%;
+    }
+
+    .media-image,
+    .media-video {
+        height: 240px;
+    }
+
+}
