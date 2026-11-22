@@ -61,6 +61,9 @@ body::before {
     padding: 20px 50px;
 
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
     /* Black to transparent gradient */
     background: linear-gradient(
@@ -171,19 +174,18 @@ body::before {
    BACKGROUND IMAGE
 ============================== */
 
-/* Background Image Container */
 .segment-background {
     position: absolute;
     inset: 0;
 
+    z-index: -3;
+
     width: 100%;
     height: 100%;
 
-    z-index: -1;
     overflow: hidden;
 }
 
-/* Background Image */
 .background-image {
     display: block;
 
@@ -198,19 +200,17 @@ body::before {
     transition: opacity 0.8s ease;
 }
 
-/* Image Transition */
 .background-image.fade-out {
     opacity: 0;
 }
 
-/* Black Overlay */
 .segment-overlay {
     position: absolute;
     inset: 0;
 
-    background-color: rgba(0, 0, 0, 0.60);
+    z-index: -2;
 
-    z-index: -1;
+    background-color: rgba(0, 0, 0, 0.60);
 
     pointer-events: none;
 }
@@ -227,7 +227,7 @@ body::before {
 }
 
 .intro-text {
-    max-width: 550px;
+    max-width: 250px;
     text-align: left;
 }
 
@@ -253,28 +253,11 @@ body::before {
     position: absolute;
     inset: 0;
 
-    background: var(--segment-bg, rgba(20, 20, 20, 0.8));
-
-    filter: blur(12px);
-
     z-index: -1;
 
-    /* Fade the top and bottom edges */
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 12%,
-        black 88%,
-        transparent 100%
-    );
+    background: var(--segment-bg, transparent);
 
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 12%,
-        black 88%,
-        transparent 100%
-    );
+    pointer-events: none;
 }
 
 
@@ -374,6 +357,13 @@ body::before {
     object-fit: cover;
 }
 
+/* =============================
+    PERSONAL STYLING (others are AI, I still plan on using AI but I'm going to tailor it since I'm rushing now)
+============================== */
+.segment-divider {
+    width: 100%;
+    text-align: center;
+}
 
 /* ==============================
    RESPONSIVE DESIGN
@@ -408,3 +398,543 @@ body::before {
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*=========================================
+Games page
+===========================================*/
+
+
+/* ==============================
+   PAGE HEADING
+============================== */
+
+.page-heading {
+    width: 100%;
+
+    padding: 25px 20px;
+    margin: 30px 0 20px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 150, 220, 0.5) 15%,
+        rgba(0, 150, 220, 0.5) 85%,
+        transparent 100%
+    );
+}
+
+.page-heading h1 {
+    color: white;
+
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+
+/* ==============================
+   PAGE INTRODUCTION
+============================== */
+
+.page-introduction {
+    max-width: 850px;
+
+    margin: 0 auto 20px;
+    padding: 0 25px;
+
+    text-align: center;
+}
+
+.page-introduction p {
+    color: #cccccc;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   GAME CAROUSEL
+============================== */
+
+.game-carousel {
+    position: relative;
+
+    width: 100%;
+
+    padding: 0 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==============================
+   GAME SLIDE
+============================== */
+
+.game-slide {
+    position: relative;
+
+    width: 100%;
+    height: 550px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+
+/* Background Image */
+
+.game-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: opacity 0.4s ease;
+}
+
+
+/* Dark Overlay */
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.45) 45%,
+        rgba(0, 0, 0, 0.10) 100%
+    );
+}
+
+
+/* ==============================
+   GAME INFORMATION
+============================== */
+
+.game-info {
+    position: absolute;
+
+    bottom: 35px;
+    left: 40px;
+
+    z-index: 2;
+}
+
+.game-title {
+    color: white;
+
+    font-size: 36px;
+
+    margin-bottom: 15px;
+}
+
+
+/* Game Button */
+
+.game-button {
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    color: black;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    border-radius: 5px;
+
+    transition: background 0.3s ease;
+}
+
+.game-button:hover {
+    background: white;
+}
+
+
+/* ==============================
+   GAME DESCRIPTION
+============================== */
+
+.game-description {
+    position: absolute;
+
+    bottom: 35px;
+    right: 40px;
+
+    z-index: 2;
+
+    width: 35%;
+    max-width: 400px;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    border-radius: 8px;
+
+    backdrop-filter: blur(5px);
+}
+
+.game-description p {
+    color: #dddddd;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   CAROUSEL ARROWS
+============================== */
+
+.carousel-arrow {
+    position: absolute;
+
+    z-index: 5;
+
+    width: 45px;
+    height: 65px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    color: white;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+.carousel-arrow:hover {
+    background: rgba(70, 70, 70, 0.9);
+}
+
+.carousel-arrow.prev {
+    left: 3%;
+}
+
+.carousel-arrow.next {
+    right: 3%;
+}
+
+
+/* ==============================
+   GAME GALLERY
+============================== */
+
+.game-gallery {
+
+    width: 100%;
+
+    padding: 20px 30px;
+
+    display: grid;
+
+    /* Fixed width for every card */
+    grid-template-columns: repeat(
+        auto-fit,
+        280px
+    );
+
+    /* Center the entire grid */
+    justify-content: center;
+
+    gap: 30px;
+
+}
+
+
+/* ==============================
+   GAME CARD
+============================== */
+
+.game-card {
+
+    display: block;
+
+    width: 100%;
+
+    text-decoration: none;
+    color: white;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Hover Movement */
+
+.game-card:hover {
+
+    transform: translateY(-8px);
+
+}
+
+
+/* ==============================
+   IMAGE CONTAINER
+============================== */
+
+.game-card-image {
+
+    position: relative;
+
+    width: 280px;
+    height: 280px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+}
+
+
+/* Game Image */
+
+.game-card-image img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+
+}
+
+
+/* Slight Image Zoom */
+
+.game-card:hover .game-card-image img {
+
+    transform: scale(1.05);
+
+}
+
+
+/* ==============================
+   DARK OVERLAY
+============================== */
+
+.game-card-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease,
+        background 0.3s ease;
+
+}
+
+
+/* Show Overlay */
+
+.game-card:hover .game-card-overlay {
+
+    background: rgba(0, 0, 0, 0.75);
+
+    opacity: 1;
+
+}
+
+
+/* ==============================
+   OVERLAY TEXT
+============================== */
+
+.game-card-text {
+
+    text-align: center;
+
+    padding: 15px;
+
+    transform: translateY(10px);
+
+    transition: transform 0.3s ease;
+
+}
+
+
+.game-card:hover .game-card-text {
+
+    transform: translateY(0);
+
+}
+
+
+/* Game Title */
+
+.game-card-text h3 {
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    color: white;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* Game Genre */
+
+.game-card-text p {
+
+    font-size: 14px;
+
+    color: #cccccc;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* ==============================
+   TEXT BELOW IMAGE
+============================== */
+
+.game-card-caption {
+
+    text-align: center;
+
+    padding: 15px 5px;
+
+}
+
+
+.game-card-caption p {
+
+    color: #cccccc;
+
+    font-size: 16px;
+
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .game-carousel {
+        padding: 0 5%;
+    }
+
+    .game-slide {
+        height: 500px;
+    }
+
+    .game-info {
+        left: 20px;
+        bottom: 25px;
+    }
+
+    .game-title {
+        font-size: 25px;
+    }
+
+    .game-description {
+        right: 15px;
+        bottom: 120px;
+
+        width: calc(100% - 30px);
+        max-width: none;
+
+        padding: 12px;
+    }
+
+    .game-description p {
+        font-size: 14px;
+    }
+
+    .carousel-arrow {
+        width: 35px;
+        height: 50px;
+
+        font-size: 18px;
+    }
+
+    .carousel-arrow.prev {
+        left: 1%;
+    }
+
+    .carousel-arrow.next {
+        right: 1%;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .game-gallery {
+        gap: 20px;
+
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .game-gallery {
+        padding: 20px 12%;
+
+    }
+
+    .game-card-image {
+
+        height: 260px;
+
+    }
+
+}
+
