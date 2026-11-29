@@ -14,7 +14,7 @@ const CONFIG = {
     identityChangeAt: 50,
 
     // Time between messages, in milliseconds.
-    messageIntervalMs: 750,
+    messageIntervalMs: 250,
 
     // Messages replace one another.
     messages: [
@@ -24,12 +24,8 @@ const CONFIG = {
         "Establishing connection...",
         "Scanning available memory...",
         "Decrypting archived records...",
-        "Synchronizing data...",
-        "Accessing restricted files...",
-        "Verifying user credentials...",
         "Almost there...",
-        "Something doesn't seem right.",
-        "Retrying initialization..."
+        "Something doesn't seem right."
     ],
 
     // Loading checkpoints.
@@ -38,12 +34,12 @@ const CONFIG = {
     checkpoints: [
         {
             progress: 12,
-            durationMs: 800,
+            durationMs: 400,
             status: "INITIALIZING"
         },
         {
             progress: 20,
-            durationMs: 600,
+            durationMs: 300,
             status: "LOADING DATA"
         },
         {
@@ -53,7 +49,7 @@ const CONFIG = {
         },
         {
             progress: 85,
-            durationMs: 1000,
+            durationMs: 500,
             status: "VERIFYING"
         },
         {

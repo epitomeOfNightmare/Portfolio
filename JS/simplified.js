@@ -1,21 +1,15 @@
+// Found at the home page the introduction section, Fades the image to the next automatically
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("Solist has successfully loaded!");
-
-    // Find all segment backgrounds
     const mediaSegments = document.querySelectorAll(
         ".segment-background"
     );
 
     mediaSegments.forEach((segment) => {
 
-        // Check if rotation is enabled
-        const rotateEnabled = segment.dataset.rotate === "true";
+        if (segment.dataset.rotate !== "true") return;
 
-        if (!rotateEnabled) return;
-
-        // Get image list
         const images = JSON.parse(segment.dataset.images);
 
         if (images.length <= 1) return;
@@ -23,28 +17,47 @@ document.addEventListener("DOMContentLoaded", () => {
         const imageElement = segment.querySelector(".background-image");
 
         let currentImage = 0;
+        let isTransitioning = false;
 
-        // Change image every 5 seconds
+        const nextImageElement = document.createElement("img");
+
+        nextImageElement.className = "background-image next-image";
+        nextImageElement.alt = "";
+
+        segment.appendChild(nextImageElement);
+
         setInterval(() => {
 
-            imageElement.classList.add("fade-out");
+            if (isTransitioning) return;
 
-            setTimeout(() => {
+            isTransitioning = true;
 
-                currentImage = (currentImage + 1) % images.length;
+            const nextIndex = (currentImage + 1) % images.length;
 
-                imageElement.onload = () => {
-                    imageElement.classList.remove("fade-out");
-                };
+            nextImageElement.onload = () => {
 
-                imageElement.onerror = () => {
-                    imageElement.classList.remove("fade-out");
-                    console.error("Failed to load:", images[currentImage]);
-                };
+                nextImageElement.classList.add("visible");
 
-                imageElement.src = images[currentImage];
+                setTimeout(() => {
 
-            }, 800);
+                    imageElement.src = images[nextIndex];
+
+                    currentImage = nextIndex;
+
+                    nextImageElement.classList.remove("visible");
+
+                    isTransitioning = false;
+
+                }, 850);
+
+            };
+
+            nextImageElement.onerror = () => {
+                isTransitioning = false;
+                console.error("Failed to load:", images[nextIndex]);
+            };
+
+            nextImageElement.src = images[nextIndex];
 
         }, 5000);
 
@@ -54,45 +67,167 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-document.addEventListener("DOMContentLoaded", () => {
+
+
+// Found at the home page Key Projects section
+document.addEventListener("DOMContentLoaded", async () => {
 
     // ==============================
-    // GAME DATA
+    // LOAD GAME DATA
     // ==============================
 
-    const games = [
+    let games = [];
 
-        {
-            image: "Assets/Images/circuit_board.jpg",
-            title: "Core Sentinel",
-            description: "Core Sentinel is a tower defense, protecting the ship form animatronics.",
-            link: "simplified_game1.html"
-        },
+    try {
 
-        {
-            image: "Assets/Images/game2.jpg",
-            title: "GAME TWO",
-            description: "This is the description of my second game. Add information about how it was developed.",
-            link: "simplified_game2.html"
-        },
+        const response = await fetch("games_highlight.json");
 
-        {
-            image: "Assets/Images/game3.jpg",
-            title: "GAME THREE",
-            description: "This is the description of my third game. Introduce its mechanics and unique features.",
-            link: "simplified_game3.html"
+        if (!response.ok) {
+            throw new Error("Failed to load games_highlight.json");
         }
 
-    ];
+        games = await response.json();
+
+    } catch (error) {
+
+        console.error("Error loading game data:", error);
+        return;
+
+    }
 
 
     // ==============================
-    // ELEMENT REFERENCES
+    // GET PROJECT CONTAINER
+    // ==============================
+
+    const container = document.querySelector("#key-projects-container");
+
+    // Stop if this page does not contain the container
+    if (!container) return;
+
+
+    // ==============================
+    // GENERATE KEY PROJECTS
+    // ==============================
+
+    games.forEach((game) => {
+
+        // Create project section
+        const section = document.createElement("section");
+        section.className = "segment";
+
+        // Background image
+        const background = document.createElement("div");
+        background.className = "segment-background";
+
+        const image = document.createElement("img");
+        image.src = game.mainImage;
+        image.className = "background-image";
+        image.alt = game.title;
+
+        background.appendChild(image);
+
+        // Dark overlay
+        const overlay = document.createElement("div");
+        overlay.className = "segment-overlay";
+
+        // Content container
+        const content = document.createElement("div");
+        content.className = "segment-content";
+
+        // Text container
+        const text = document.createElement("div");
+        text.className = "segment-text";
+
+        // Game title
+        const title = document.createElement("span");
+        title.textContent = game.title;
+        title.style.fontSize = "40px";
+        title.style.fontWeight = "bold";
+
+        // Project category
+        const category = document.createElement("br");
+
+        const categoryText = document.createElement("span");
+        categoryText.textContent = "School Project";
+        categoryText.style.fontSize = "25px";
+        categoryText.style.fontWeight = "bold";
+
+        // Game role
+        const role = document.createElement("p");
+        role.textContent = game.role;
+        role.style.fontSize = "large";
+        role.style.fontWeight = "bold";
+
+        // Game description
+        const description = document.createElement("span");
+        description.textContent = game.shortDescription;
+
+        // Assemble text
+        text.appendChild(title);
+        text.appendChild(category);
+        text.appendChild(categoryText);
+        text.appendChild(role);
+        text.appendChild(description);
+
+        // View Details button
+        const button = document.createElement("a");
+        button.textContent = "VIEW DETAILS";
+        button.href = `simplified_game_detail.html?game=${encodeURIComponent(game.id)}`;
+        button.className = "game-button";
+
+        // Assemble project section
+        content.appendChild(text);
+        content.appendChild(button);
+
+        section.appendChild(background);
+        section.appendChild(overlay);
+        section.appendChild(content);
+
+        // Add project to homepage
+        container.appendChild(section);
+
+    });
+
+});
+
+
+
+
+// Found at the games page highlight section
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // ==============================
+    // LOAD GAME DATA
+    // ==============================
+
+    let games = [];
+
+    try {
+
+        const response = await fetch("games_highlight.json");
+
+        if (!response.ok) {
+            throw new Error("Failed to load games_highlight.json");
+        }
+
+        games = await response.json();
+
+    } catch (error) {
+
+        console.error("Error loading game data:", error);
+        return;
+
+    }
+
+
+    // ==============================
+    // GET CAROUSEL ELEMENTS
     // ==============================
 
     const carousel = document.querySelector(".game-carousel");
 
-    if (!carousel) return;
+    if (!carousel || games.length === 0) return;
 
     const image = carousel.querySelector(".game-background");
     const title = carousel.querySelector(".game-title");
@@ -101,11 +236,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const previousButton = carousel.querySelector(".prev");
     const nextButton = carousel.querySelector(".next");
-
-
-    // ==============================
-    // CURRENT GAME
-    // ==============================
 
     let currentGame = 0;
 
@@ -122,21 +252,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTimeout(() => {
 
-            image.src = game.image;
-            image.alt = game.title;
-
-            title.textContent = game.title;
-            description.textContent = game.description;
-            link.href = game.link;
-
             image.onload = () => {
                 image.style.opacity = 1;
             };
 
             image.onerror = () => {
                 image.style.opacity = 1;
-                console.error("Failed to load:", game.image);
+                console.error("Failed to load:", game.mainImage);
             };
+
+            image.src = game.mainImage;
+            image.alt = game.title;
+
+            title.textContent = game.title;
+            description.textContent = game.shortDescription;
+            link.href = `simplified_game_detail.html?game=${encodeURIComponent(game.id)}`;
 
         }, 400);
 
@@ -190,8 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // INITIAL DISPLAY
     // ==============================
 
-    if (games.length > 0) {
-        displayGame(currentGame);
-    }
+    displayGame(currentGame);
 
 });
+
