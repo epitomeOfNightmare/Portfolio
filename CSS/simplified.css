@@ -421,7 +421,6 @@ Games page
 
 .page-heading {
     width: 100%;
-
     padding: 25px 20px;
     margin: 30px 0 20px;
 
@@ -438,7 +437,6 @@ Games page
 
 .page-heading h1 {
     color: white;
-
     font-size: 36px;
     letter-spacing: 3px;
 }
@@ -449,19 +447,80 @@ Games page
 ============================== */
 
 .page-introduction {
-    max-width: 850px;
-
-    margin: 0 auto 20px;
+    max-width: 1000px;
+    margin: 0 auto 30px;
     padding: 0 25px;
 
-    text-align: center;
+    text-align: left;
 }
 
-.page-introduction p {
-    color: #cccccc;
+/* Role */
 
+#game-short-description {
+    display: block;
+
+    color: white;
     font-size: 17px;
-    line-height: 1.8;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+/* Detailed Description */
+
+.game-detail-text {
+    display: block;
+
+    color: #cccccc;
+    font-size: 17px;
+    line-height: 1.25;
+
+    margin-bottom: 8px;
+}
+
+.game-detail-text:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   PROJECT INFORMATION
+============================== */
+
+.game-project-info {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto 40px;
+    padding: 20px 25px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    text-align: left;
+}
+
+.project-info-item h3 {
+    color: white;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.project-info-item span {
+    color: white;
+    font-size: 14px;
+}
+
+/* ==============================
+   PROJECT INFO RESPONSIVE
+============================== */
+
+@media (max-width: 550px) {
+    .game-project-info {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 15px;
+    }
 }
 
 
@@ -471,9 +530,7 @@ Games page
 
 .game-carousel {
     position: relative;
-
     width: 100%;
-
     padding: 0 8%;
 
     display: flex;
@@ -488,10 +545,8 @@ Games page
 
 .game-slide {
     position: relative;
-
     width: 100%;
     height: 550px;
-
     overflow: hidden;
 
     border-radius: 12px;
@@ -503,10 +558,8 @@ Games page
 .game-background {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
 
@@ -535,7 +588,6 @@ Games page
 
 .game-info {
     position: absolute;
-
     bottom: 35px;
     left: 40px;
 
@@ -544,9 +596,7 @@ Games page
 
 .game-title {
     color: white;
-
     font-size: 36px;
-
     margin-bottom: 15px;
 }
 
@@ -555,19 +605,14 @@ Games page
 
 .game-button {
     display: inline-block;
-
     padding: 12px 25px;
 
     background: rgba(255, 255, 255, 0.9);
-
     color: black;
-
     text-decoration: none;
-
     font-weight: bold;
 
     border-radius: 5px;
-
     transition: background 0.3s ease;
 }
 
@@ -582,7 +627,6 @@ Games page
 
 .game-description {
     position: absolute;
-
     bottom: 35px;
     right: 40px;
 
@@ -590,13 +634,10 @@ Games page
 
     width: 35%;
     max-width: 400px;
-
     padding: 20px;
 
     background: rgba(0, 0, 0, 0.65);
-
     border-radius: 8px;
-
     backdrop-filter: blur(5px);
 }
 
@@ -624,9 +665,7 @@ Games page
     border-radius: 6px;
 
     background: rgba(0, 0, 0, 0.65);
-
     color: white;
-
     font-size: 24px;
 
     cursor: pointer;
@@ -652,13 +691,10 @@ Games page
 ============================== */
 
 .game-gallery {
-
     width: 100%;
-
     padding: 20px 30px;
 
     display: grid;
-
     /* Fixed width for every card */
     grid-template-columns: repeat(
         auto-fit,
@@ -667,9 +703,7 @@ Games page
 
     /* Center the entire grid */
     justify-content: center;
-
     gap: 30px;
-
 }
 
 
@@ -678,9 +712,7 @@ Games page
 ============================== */
 
 .game-card {
-
     display: block;
-
     width: 100%;
 
     text-decoration: none;
@@ -693,9 +725,7 @@ Games page
 /* Hover Movement */
 
 .game-card:hover {
-
     transform: translateY(-8px);
-
 }
 
 
@@ -704,41 +734,32 @@ Games page
 ============================== */
 
 .game-card-image {
-
     position: relative;
-
     width: 280px;
     height: 280px;
 
     overflow: hidden;
-
     border-radius: 10px;
-
 }
 
 
 /* Game Image */
 
 .game-card-image img {
-
     display: block;
-
     width: 100%;
     height: 100%;
 
     object-fit: cover;
 
     transition: transform 0.4s ease;
-
 }
 
 
 /* Slight Image Zoom */
 
 .game-card:hover .game-card-image img {
-
     transform: scale(1.05);
-
 }
 
 
@@ -747,35 +768,27 @@ Games page
 ============================== */
 
 .game-card-overlay {
-
     position: absolute;
 
     inset: 0;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     background: rgba(0, 0, 0, 0);
-
     opacity: 0;
-
     transition:
         opacity 0.3s ease,
         background 0.3s ease;
-
 }
 
 
 /* Show Overlay */
 
 .game-card:hover .game-card-overlay {
-
     background: rgba(0, 0, 0, 0.75);
-
     opacity: 1;
-
 }
 
 
@@ -784,50 +797,36 @@ Games page
 ============================== */
 
 .game-card-text {
-
     text-align: center;
 
     padding: 15px;
-
     transform: translateY(10px);
-
     transition: transform 0.3s ease;
-
 }
 
 
 .game-card:hover .game-card-text {
-
     transform: translateY(0);
-
 }
 
 
 /* Game Title */
 
 .game-card-text h3 {
-
     font-size: 22px;
-
     font-weight: bold;
-
     color: white;
 
     margin-bottom: 10px;
-
 }
 
 
 /* Game Genre */
 
 .game-card-text p {
-
     font-size: 14px;
-
     color: #cccccc;
-
     letter-spacing: 1px;
-
 }
 
 
@@ -836,20 +835,14 @@ Games page
 ============================== */
 
 .game-card-caption {
-
     text-align: center;
-
     padding: 15px 5px;
-
 }
 
 
 .game-card-caption p {
-
     color: #cccccc;
-
     font-size: 16px;
-
 }
 
 
@@ -937,3 +930,283 @@ Games page
 
 }
 
+
+
+
+
+
+
+/*=========================================
+ABOUT ME PAGE
+===========================================*/
+
+
+/* ==============================
+   ABOUT CONTAINER
+============================== */
+
+.about-container {
+    width: 60%;
+    max-width: 1000px;
+    margin: 40px auto 60px;
+
+    text-align: left;
+}
+
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+
+.about-section {
+    width: 60%;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+
+    text-align: left;
+}
+
+
+/* ==============================
+   ABOUT HEADINGS
+============================== */
+
+.about-heading {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        to right,
+        rgba(0, 150, 220, 0.5),
+        transparent
+    );
+    border-left: 4px solid rgba(0, 150, 220, 0.9);
+}
+
+.about-heading h1 {
+    color: white;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   ABOUT DESCRIPTION
+============================== */
+
+.about-description {
+    display: block;
+    color: #cccccc;
+
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+
+.about-section > span {
+    display: block;
+
+    color: #cccccc;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   DOWNLOAD CV BUTTON
+============================== */
+
+.download-cv {
+    display: inline-block;
+    padding: 12px 25px;
+
+    background: rgba(0, 150, 220, 0.85);
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 5px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.download-cv:hover {
+    background: rgba(0, 180, 255, 1);
+    transform: translateY(-3px);
+}
+
+
+
+/* ==============================
+   EDUCATION
+============================== */
+
+.education-container {
+    width: 100%;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* First Row */
+
+.education-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.school-name {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.education-year {
+    color: #aaaaaa;
+    font-size: 17px;
+
+    white-space: nowrap;
+}
+
+/* Second Row */
+
+.education-course {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   SKILLS TABLE
+============================== */
+
+.skills-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.skills-table {
+    width: 100%;
+
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+/* Table Cells */
+
+.skills-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid rgb(0, 217, 255);
+    color: #cccccc;
+
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+/* Left Column - Category */
+
+.skills-table td:first-child {
+    width: 1%;
+    white-space: nowrap;
+
+    color: white;
+    font-weight: bold;
+    padding-left: 0;
+}
+
+/* Right Column - Skills */
+
+.skills-table td:last-child {
+    width: auto;
+    padding-right: 0;
+    overflow-wrap: break-word;
+}
+
+
+
+/* ==============================
+   CONTACT ME
+============================== */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 40px;
+    width: 100%;
+}
+
+.contact-item h3 {
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+}
+
+.contact-item span {
+    color: #cccccc;
+    font-size: 16px;
+}
+
+.contact-item a {
+    color: #cccccc;
+    font-size: 16px;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: #0096dc;
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   CONTACT RESPONSIVE
+============================== */
+
+@media (max-width: 550px) {
+
+    .contact-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+}
+
+
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+
+    .about-container,
+    .about-section {
+
+        width: 85%;
+
+    }
+
+    .about-heading h1 {
+
+        font-size: 22px;
+
+    }
+
+}

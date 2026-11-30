@@ -83,13 +83,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     mainImage.src = game.mainImage;
     mainImage.alt = game.title;
 
-    document.querySelector("#game-role").textContent =
-        game.role;
-
     document.querySelector("#game-short-description").textContent =
-        game.shortDescription;
+    "Role: " + game.role;
 
+    document.querySelector("#game-team").textContent =
+        game.team;
 
+    document.querySelector("#game-year").textContent =
+        game.yearDeveloped;
+
+    document.querySelector("#game-genre").textContent =
+        game.genre;
+    
+    
     // ==============================
     // DETAILED DESCRIPTION
     // ==============================
@@ -103,13 +109,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     paragraphs.forEach(paragraph => {
 
-        const p = document.createElement("p");
+        const span = document.createElement("span");
 
-        p.textContent = paragraph;
+        span.classList.add("game-detail-text");
 
-        detailedDescription.appendChild(p);
+        span.textContent = paragraph;
+
+        detailedDescription.appendChild(span);
 
     });
+
+
 
 
     // ==============================
