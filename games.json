@@ -1,61 +1,54 @@
-
 [
     {
         "id": "core-sentinel",
         "mainImage": "Assets/Images/Test1.png",
         "title": "Core Sentinel",
         "role": "Programmer & Game Designer",
-
         "team": "Team of 8",
         "yearDeveloped": "2025 - 2026",
         "gameEngine": "Unity",
         "gameEvent": "",
         "genre": "Tower Defense",
-
-        "shortDescription": "Core Sentinel is a tower defense, protecting the ship form animatronics.",
-
-        "detailedDescription": "Core Sentinel is a tower defense game where players must protect their ship from waves of animatronics.\n\nPlayers must strategically defend their ship, manage their resources and prevent enemies from reaching the core.\n\nThis is where you can write more about the game's mechanics, development process and unique features.",
-
+        "isHighlight": true,
+        "shortDescription": "Core Sentinel is a tower defense, protecting the ship from animatronics.",
+        "detailedDescription": "Core Sentinel is a tower defense game where players must protect their ship from waves of animatronics.\n\nPlayers must strategically defend their ship, manage their resources and prevent enemies from reaching the core.",
         "screenshots": [
             "Assets/Images/Test1.png",
             "Assets/Images/Test2.jpg",
             "Assets/Images/Test3.jpg"
         ]
     },
-
     {
         "id": "game2",
         "mainImage": "Assets/Images/Test3.jpg",
         "title": "GAME TWO",
         "role": "Programmer & Game Designer",
-
         "team": "Solo",
         "yearDeveloped": "2025 - 2026",
         "gameEngine": "Unity",
         "gameEvent": "",
-        "genre": "Tower Defense",
+        "genre": "Puzzle",
+        "isHighlight": true,
 
-        "shortDescription": "This is the description of my second game. Add information about how it was developed.",
-
-        "detailedDescription": "This is where you can write the detailed description of your second game.\n\nYou can introduce its gameplay mechanics, objectives and main features.\n\nYou can also explain your contributions and the development process.",
+        "shortDescription": "This is the description of my second game.",
+        "detailedDescription": "Detailed description of game two.",
 
         "screenshots": [
             "Assets/Images/Test3.jpg",
             "Assets/Images/Test4.png"
         ]
     },
-
     {
         "id": "game3",
         "mainImage": "Assets/Images/Test5.png",
         "title": "GAME THREE",
         "role": "Programmer & Game Designer",
-        
         "team": "Solo",
         "yearDeveloped": "2025 - 2026",
         "gameEngine": "Unity",
-        "gameEvent": "",
+        "gameEvent": "Hello",
         "genre": "Tower Defense",
+        "isHighlight": false,
 
         "shortDescription": "This is the description of my third game. Introduce its mechanics and unique features.",
 

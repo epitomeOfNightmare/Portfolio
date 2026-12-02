@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-// Found at the home page Key Projects section
+// Found at homepage highlight section
 document.addEventListener("DOMContentLoaded", async () => {
 
     // ==============================
@@ -80,10 +80,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch("games_highlight.json");
+        const response = await fetch("games.json");
 
         if (!response.ok) {
-            throw new Error("Failed to load games_highlight.json");
+            throw new Error("Failed to load games.json");
         }
 
         games = await response.json();
@@ -97,12 +97,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     // ==============================
+    // FILTER HIGHLIGHTED GAMES
+    // ==============================
+
+    games = games.filter(game => game.isHighlight === true);
+
+
+    // ==============================
     // GET PROJECT CONTAINER
     // ==============================
 
     const container = document.querySelector("#key-projects-container");
 
-    // Stop if this page does not contain the container
     if (!container) return;
 
 
@@ -112,7 +118,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     games.forEach((game) => {
 
-        // Create project section
         const section = document.createElement("section");
         section.className = "segment";
 
@@ -184,7 +189,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         section.appendChild(overlay);
         section.appendChild(content);
 
-        // Add project to homepage
         container.appendChild(section);
 
     });
@@ -194,7 +198,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
+
 // Found at the games page highlight section
+
 document.addEventListener("DOMContentLoaded", async () => {
 
     // ==============================
@@ -205,10 +211,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch("games_highlight.json");
+        const response = await fetch("games.json");
 
         if (!response.ok) {
-            throw new Error("Failed to load games_highlight.json");
+            throw new Error("Failed to load games.json");
         }
 
         games = await response.json();
@@ -219,6 +225,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
 
     }
+
+
+    // ==============================
+    // FILTER HIGHLIGHTED GAMES
+    // ==============================
+
+    games = games.filter(game => game.isHighlight === true);
 
 
     // ==============================
@@ -274,11 +287,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     // ==============================
-    // NEXT GAME
+    // NEXT / PREVIOUS GAME BUTTON
     // ==============================
 
     function nextGame() {
-
         currentGame++;
 
         if (currentGame >= games.length) {
@@ -286,16 +298,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         displayGame(currentGame);
-
     }
 
-
-    // ==============================
-    // PREVIOUS GAME
-    // ==============================
-
     function previousGame() {
-
         currentGame--;
 
         if (currentGame < 0) {
@@ -303,24 +308,273 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         displayGame(currentGame);
-
     }
-
 
     // ==============================
     // BUTTON EVENTS
     // ==============================
 
     nextButton.addEventListener("click", nextGame);
-
     previousButton.addEventListener("click", previousGame);
-
 
     // ==============================
     // INITIAL DISPLAY
     // ==============================
 
     displayGame(currentGame);
+
+});
+
+
+
+
+
+// Found at the games page archive section
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // ==============================
+    // LOAD GAME DATA
+    // ==============================
+
+    let games = [];
+
+    try {
+
+        const response = await fetch("games.json");
+
+        if (!response.ok) {
+            throw new Error("Failed to load games.json");
+        }
+
+        games = await response.json();
+
+    } catch (error) {
+
+        console.error("Error loading game archive:", error);
+        return;
+
+    }
+
+
+    // ==============================
+    // GET ARCHIVE CONTAINER
+    // ==============================
+
+    const container = document.querySelector(
+        "#game-archive-container"
+    );
+
+    if (!container) return;
+
+
+    // ==============================
+    // GROUP GAMES BY GENRE
+    // ==============================
+
+    const genreGroups = {};
+
+    games.forEach((game) => {
+
+        const genre = game.genre || "Uncategorised";
+
+        if (!genreGroups[genre]) {
+            genreGroups[genre] = [];
+        }
+
+        genreGroups[genre].push(game);
+
+    });
+
+
+    // ==============================
+    // CREATE FILTER CONTAINER
+    // ==============================
+
+    const filterContainer = document.createElement("div");
+    filterContainer.className = "genre-filter-container";
+
+    container.appendChild(filterContainer);
+
+
+    // ==============================
+    // GENERATE GENRE SECTIONS
+    // ==============================
+
+    Object.entries(genreGroups).forEach(([genre, genreGames]) => {
+
+        // Genre section
+        const genreSection = document.createElement("div");
+        genreSection.className = "genre-section";
+
+
+        // Genre heading
+        const headingSection = document.createElement("section");
+        headingSection.className = "page-heading";
+
+        const heading = document.createElement("h2");
+        heading.textContent = genre;
+
+        headingSection.appendChild(heading);
+
+
+        // Game gallery
+        const gallery = document.createElement("section");
+        gallery.className = "game-gallery";
+
+
+        // ==============================
+        // GENERATE GAME CARDS
+        // ==============================
+
+        genreGames.forEach((game) => {
+
+            // GAME CARD
+            const card = document.createElement("a");
+
+            card.href = `simplified_game_detail.html?game=${encodeURIComponent(game.id)}`;
+            card.className = "game-card";
+
+
+            // IMAGE CONTAINER
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "game-card-image";
+
+            const image = document.createElement("img");
+            image.src = game.mainImage;
+            image.alt = game.title;
+
+
+            // HOVER OVERLAY
+            const overlay = document.createElement("div");
+            overlay.className = "game-card-overlay";
+
+            const cardText = document.createElement("div");
+            cardText.className = "game-card-text";
+
+
+            // GAME INFORMATION
+            const information = [];
+
+            if (game.team) {
+                information.push(game.team);
+            }
+
+            if (game.team !== "Solo" && game.role) {
+                information.push(game.role);
+            }
+
+            if (game.gameEngine) {
+                information.push(game.gameEngine);
+            }
+
+            if (game.yearDeveloped) {
+                information.push(game.yearDeveloped);
+            }
+
+            if (game.gameEvent) {
+                information.push(game.gameEvent);
+            }
+
+            const details = document.createElement("h3");
+            details.textContent = information.join(" · ");
+
+
+            // SHORT DESCRIPTION
+            const description = document.createElement("p");
+            description.textContent = game.shortDescription;
+
+
+            // ASSEMBLE HOVER CONTENT
+            cardText.appendChild(details);
+            cardText.appendChild(description);
+
+            overlay.appendChild(cardText);
+
+
+            // ASSEMBLE IMAGE
+            imageContainer.appendChild(image);
+            imageContainer.appendChild(overlay);
+
+
+            // NORMAL CAPTION
+            const caption = document.createElement("div");
+            caption.className = "game-card-caption";
+
+            const captionTitle = document.createElement("h3");
+            captionTitle.textContent = game.title;
+
+            caption.appendChild(captionTitle);
+
+
+            // ASSEMBLE CARD
+            card.appendChild(imageContainer);
+            card.appendChild(caption);
+
+            gallery.appendChild(card);
+
+        });
+
+
+        // ==============================
+        // ASSEMBLE GENRE SECTION
+        // ==============================
+
+        genreSection.appendChild(headingSection);
+        genreSection.appendChild(gallery);
+
+        container.appendChild(genreSection);
+
+
+        // ==============================
+        // CREATE GENRE FILTER BUTTON
+        // ==============================
+
+        const filterButton = document.createElement("button");
+
+        filterButton.type = "button";
+        filterButton.className = "genre-filter-button";
+        filterButton.setAttribute("aria-pressed", "true");
+
+        const genreName = document.createElement("span");
+        genreName.textContent = genre;
+
+        const symbol = document.createElement("span");
+        symbol.className = "genre-filter-symbol";
+        symbol.textContent = "✓";
+
+        filterButton.appendChild(genreName);
+        filterButton.appendChild(symbol);
+
+        filterContainer.appendChild(filterButton);
+
+
+        // ==============================
+        // FILTER BUTTON EVENT
+        // ==============================
+
+        let isVisible = true;
+
+        filterButton.addEventListener("click", () => {
+
+            isVisible = !isVisible;
+
+            genreSection.style.display = isVisible ? "" : "none";
+
+            filterButton.classList.toggle(
+                "disabled",
+                !isVisible
+            );
+
+            symbol.textContent = isVisible ? "✓" : "×";
+
+            filterButton.setAttribute(
+                "aria-pressed",
+                String(isVisible)
+            );
+
+        });
+
+    });
 
 });
 

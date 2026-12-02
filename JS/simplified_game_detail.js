@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch("games_highlight.json");
+        const response = await fetch("games.json");
 
         if (!response.ok) {
             throw new Error("Failed to load games_highlight.json. Status: " + response.status);

@@ -847,6 +847,100 @@ Games page
 
 
 /* ==============================
+   GENRE FILTER CONTAINER
+============================== */
+
+.genre-filter-container {
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 30px 0 40px;
+}
+
+
+/* ==============================
+   GENRE FILTER BUTTON
+============================== */
+
+.genre-filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: fit-content;
+    flex: 0 0 auto;
+
+    padding: 10px 16px;
+
+    border: 2px solid #333;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #222;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* ==============================
+   ENABLED STATE
+============================== */
+
+.genre-filter-button .genre-filter-symbol {
+    color: #16a34a;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   DISABLED STATE
+============================== */
+
+.genre-filter-button.disabled {
+    background: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+.genre-filter-button.disabled .genre-filter-symbol {
+    color: #ef4444;
+}
+
+
+/* ==============================
+   HOVER EFFECT
+============================== */
+
+.genre-filter-button:hover {
+    transform: translateY(-2px);
+}
+
+.genre-filter-button:focus-visible {
+    outline: 3px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+
+
+/* ==============================
    RESPONSIVE DESIGN
 ============================== */
 
