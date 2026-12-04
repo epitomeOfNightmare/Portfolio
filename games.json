@@ -10,13 +10,18 @@
         "gameEvent": "",
         "genre": "Tower Defense",
         "isHighlight": true,
+
         "shortDescription": "Core Sentinel is a tower defense, protecting the ship from animatronics.",
         "detailedDescription": "Core Sentinel is a tower defense game where players must protect their ship from waves of animatronics.\n\nPlayers must strategically defend their ship, manage their resources and prevent enemies from reaching the core.",
+        
         "screenshots": [
             "Assets/Images/Test1.png",
             "Assets/Images/Test2.jpg",
             "Assets/Images/Test3.jpg"
-        ]
+        ],
+
+        "downloadType": "nil",
+        "downloadLink": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0/Game.zip"
     },
     {
         "id": "game2",
@@ -36,7 +41,10 @@
         "screenshots": [
             "Assets/Images/Test3.jpg",
             "Assets/Images/Test4.png"
-        ]
+        ],
+
+        "downloadType": "tab",
+        "downloadLink": "https://steamdb.info/sales/history/"
     },
     {
         "id": "game3",
@@ -51,12 +59,14 @@
         "isHighlight": false,
 
         "shortDescription": "This is the description of my third game. Introduce its mechanics and unique features.",
-
         "detailedDescription": "This is where you can write the detailed description of your third game.\n\nExplain what makes the game unique and how players interact with its mechanics.\n\nYou can also include information about the tools and technologies used during development.",
 
         "screenshots": [
             "Assets/Images/Test4.png",
             "Assets/Images/Test5.png"
-        ]
+        ],
+
+        "downloadType": "release",
+        "downloadLink": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0/Game.zip"
     }
 ]

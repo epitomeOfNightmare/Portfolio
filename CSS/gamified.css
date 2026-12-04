@@ -1,0 +1,1253 @@
+
+/* ==============================
+   GENERAL RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   BODY
+============================== */
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    overflow: hidden;
+
+    background-color: black;
+    color: white;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==============================
+   BACKGROUND
+============================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: url("../Assets/Images/circuit_board.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.2;
+
+    z-index: -1;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+#gamified {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   LEFT MENU PANEL
+============================== */
+
+.menu-panel {
+    position: relative;
+
+    width: 35%;
+    height: 100%;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background-image: url("../Assets/Images/Test1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.menu-panel::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.75)
+    );
+
+    z-index: 1;
+}
+
+
+/* ==============================
+   ORIGINAL MENU CONTENT
+============================== */
+
+.menu-content {
+    position: absolute;
+
+    z-index: 2;
+
+    width: 75%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    transition:
+        transform 0.6s ease,
+        opacity 0.5s ease;
+}
+
+
+/* MENU HEADING */
+
+.menu-heading {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.menu-heading h1 {
+    color: white;
+
+    font-size: 48px;
+    font-weight: bold;
+
+    letter-spacing: 8px;
+
+    text-shadow: 0 3px 10px black;
+}
+
+.menu-heading p {
+    color: #00b4ff;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    letter-spacing: 7px;
+
+    margin-top: 5px;
+}
+
+
+/* MENU BUTTONS */
+
+.menu-buttons {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.menu-button {
+    width: 100%;
+
+    padding: 18px 20px;
+
+    border: 2px solid rgba(0, 180, 255, 0.7);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.menu-button:hover {
+    background: rgba(0, 150, 220, 0.85);
+    border-color: white;
+
+    transform: translateX(8px);
+}
+
+.leave-button {
+    margin-top: 25px;
+
+    border-color: rgba(200, 60, 60, 0.7);
+}
+
+.leave-button:hover {
+    background: rgba(180, 40, 40, 0.85);
+}
+
+
+/* ==============================
+   LEVEL SELECT PANEL
+============================== */
+
+.level-select-panel {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    padding: 25px 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    transform: translateX(-100%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.6s ease,
+        opacity 0.5s ease;
+}
+
+
+/* ==============================
+   LEVEL SELECT TRANSITION
+============================== */
+
+#gamified.level-select-active .menu-content {
+    transform: translateX(-120%);
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+#gamified.level-select-active .level-select-panel {
+    transform: translateX(0);
+
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* ==============================
+   RETURN BUTTON
+============================== */
+
+.return-button {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    margin-bottom: 30px;
+
+    border: 1px solid rgba(0, 180, 255, 0.7);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.return-button:hover {
+    background: rgba(0, 150, 220, 0.85);
+
+    transform: translateX(-5px);
+}
+
+
+/* ==============================
+   MISSION LIST
+============================== */
+
+.mission-list {
+    width: 100%;
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding-right: 8px;
+}
+
+
+/* Scrollbar */
+
+.mission-list::-webkit-scrollbar,
+.main-display::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mission-list::-webkit-scrollbar-thumb,
+.main-display::-webkit-scrollbar-thumb {
+    background: rgba(0, 180, 255, 0.6);
+    border-radius: 5px;
+}
+
+
+/* ==============================
+   MISSION CATEGORY
+============================== */
+
+.mission-category {
+    margin-bottom: 30px;
+}
+
+.mission-category h2 {
+    color: #00b4ff;
+
+    font-size: 17px;
+    letter-spacing: 2px;
+
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid rgba(0, 180, 255, 0.5);
+}
+
+
+/* ==============================
+   MISSION LEVEL BUTTONS
+============================== */
+
+.mission-level-button {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 3px solid rgba(0, 180, 255, 0.6);
+
+    background: rgba(0, 0, 0, 0.65);
+
+    color: white;
+
+    text-align: left;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        padding 0.25s ease;
+}
+
+.mission-level-button:hover,
+.mission-level-button.active {
+    background: rgba(0, 150, 220, 0.7);
+
+    border-color: #00b4ff;
+
+    padding-left: 22px;
+}
+
+
+/* ==============================
+   RIGHT MAIN DISPLAY
+============================== */
+
+.main-display {
+    position: relative;
+
+    width: 65%;
+    height: 100%;
+
+    padding: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* ==============================
+   MAIN VIDEO
+============================== */
+
+.main-video {
+    position: absolute;
+
+    width: 90%;
+    max-width: 1100px;
+
+    max-height: 75%;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    pointer-events: none;
+
+    opacity: 1;
+
+    transition: opacity 0.6s ease;
+}
+
+#gamified.level-select-active .main-video {
+    opacity: 0;
+}
+
+
+/* ==============================
+   LEVEL SELECT PROMPT
+============================== */
+
+.level-prompt {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+
+    transition: opacity 0.6s ease;
+
+    pointer-events: none;
+}
+
+#gamified.level-select-active .level-prompt {
+    opacity: 1;
+}
+
+.level-prompt h1 {
+    color: white;
+
+    font-size: 38px;
+    letter-spacing: 5px;
+
+    text-align: center;
+
+    text-shadow: 0 3px 15px black;
+}
+
+
+/* ==============================
+   MISSION DETAIL
+============================== */
+
+.mission-detail {
+    position: relative;
+
+    z-index: 2;
+
+    display: none;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 20px 10px;
+
+    opacity: 0;
+}
+
+.mission-detail.visible {
+    display: block;
+
+    animation: missionFadeIn 0.5s ease forwards;
+}
+
+@keyframes missionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MISSION TITLE */
+
+#mission-title {
+    color: white;
+
+    font-size: 36px;
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+/* Hide SELECT A LEVEL when a mission is selected */
+#gamified.mission-selected .level-prompt {
+    display: none;
+}
+
+
+/* ==============================
+   MAIN MISSION IMAGE
+============================== */
+
+.mission-main-image {
+    display: block;
+
+    width: 100%;
+
+    max-height: 450px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==============================
+   MISSION DESCRIPTION
+============================== */
+
+.mission-description {
+    margin-bottom: 30px;
+}
+
+.mission-description h2,
+.mission-images-section h2 {
+    color: white;
+
+    font-size: 23px;
+    letter-spacing: 2px;
+
+    padding: 15px 20px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        to right,
+        rgba(0, 150, 220, 0.5),
+        transparent
+    );
+
+    border-left: 4px solid rgba(0, 150, 220, 0.9);
+}
+
+#mission-short-description {
+    display: block;
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.mission-detail-text {
+    display: block;
+
+    color: #cccccc;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    margin-bottom: 12px;
+}
+
+
+/* ==============================
+   ROLE
+============================== */
+
+.mission-role {
+    margin-bottom: 25px;
+}
+
+.mission-role h3,
+.mission-info-item h3 {
+    color: white;
+
+    font-size: 17px;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+}
+
+.mission-role span,
+.mission-info-item span {
+    color: #cccccc;
+
+    font-size: 15px;
+}
+
+
+/* ==============================
+   PROJECT INFORMATION
+============================== */
+
+.mission-project-info {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==============================
+   DOWNLOAD BUTTON
+============================== */
+
+.mission-download-container {
+    display: flex;
+
+    justify-content: center;
+
+    margin: 35px 0 50px;
+}
+
+.mission-download {
+    display: inline-block;
+
+    min-width: 260px;
+
+    padding: 15px 25px;
+
+    border: 2px solid rgba(0, 180, 255, 0.7);
+    border-radius: 5px;
+
+    background: rgba(0, 150, 220, 0.85);
+
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.mission-download:hover:not(.unavailable) {
+    background: rgba(0, 180, 255, 1);
+
+    border-color: white;
+
+    transform: translateY(-3px);
+}
+
+
+/* Unavailable Button */
+
+.mission-download.unavailable {
+    background: rgba(65, 65, 65, 0.85);
+
+    border-color: #777;
+
+    color: #ccc;
+
+    cursor: not-allowed;
+
+    opacity: 0.8;
+}
+
+
+/* ==============================
+   MISSION IMAGES
+============================== */
+
+.mission-images-section {
+    margin-bottom: 30px;
+}
+
+.mission-images {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+
+    gap: 20px;
+}
+
+.mission-image {
+    display: block;
+
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    transition: transform 0.3s ease;
+}
+
+.mission-image:hover {
+    transform: scale(1.03);
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+    .menu-panel {
+        width: 40%;
+    }
+
+    .main-display {
+        width: 60%;
+
+        padding: 20px;
+    }
+
+    .level-select-panel {
+        padding: 20px 15px;
+    }
+
+    .menu-content {
+        width: 85%;
+    }
+
+    .menu-heading h1 {
+        font-size: 35px;
+    }
+
+    .mission-project-info {
+        gap: 12px;
+    }
+
+    #mission-title {
+        font-size: 28px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    #gamified {
+        flex-direction: column;
+    }
+
+    .menu-panel {
+        width: 100%;
+        height: 45%;
+    }
+
+    .main-display {
+        width: 100%;
+        height: 55%;
+
+        padding: 15px;
+    }
+
+    .menu-content {
+        width: 65%;
+    }
+
+    .menu-heading {
+        margin-bottom: 15px;
+    }
+
+    .menu-heading h1 {
+        font-size: 30px;
+    }
+
+    .menu-buttons {
+        gap: 8px;
+    }
+
+    .menu-button {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .leave-button {
+        margin-top: 5px;
+    }
+
+    .level-select-panel {
+        padding: 12px 20px;
+    }
+
+    .return-button {
+        padding: 8px;
+        margin-bottom: 10px;
+        font-size: 12px;
+    }
+
+    .mission-category {
+        margin-bottom: 12px;
+    }
+
+    .mission-category h2 {
+        font-size: 13px;
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+    }
+
+    .mission-level-button {
+        padding: 8px;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .mission-project-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #mission-title {
+        font-size: 22px;
+    }
+
+    .mission-main-image {
+        max-height: 180px;
+    }
+
+    .mission-description h2,
+    .mission-images-section h2 {
+        font-size: 18px;
+    }
+
+    .mission-image {
+        height: 150px;
+    }
+
+}
+
+
+
+
+
+/* ==============================
+   LOADOUT / ABOUT ME
+============================== */
+
+.loadout-content {
+    display: none;
+
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 20px 10px;
+}
+
+
+/* ==============================
+   LOADOUT ANIMATION
+============================== */
+
+#gamified.loadout-active .main-video {
+    opacity: 0;
+}
+
+#gamified.loadout-active .level-prompt {
+    opacity: 0;
+}
+
+#gamified.loadout-active .mission-detail {
+    display: none;
+}
+
+#gamified.loadout-active .loadout-content {
+    display: block;
+
+    animation: loadoutFadeIn 0.6s ease forwards;
+}
+
+@keyframes loadoutFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==============================
+   LOADOUT SECTIONS
+============================== */
+
+.loadout-section {
+    width: 100%;
+
+    margin-bottom: 40px;
+
+    text-align: left;
+}
+
+
+/* ==============================
+   ABOUT ME
+============================== */
+
+.loadout-about-heading {
+    width: 100%;
+
+    padding: 15px 20px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        to right,
+        rgba(0, 150, 220, 0.5),
+        transparent
+    );
+
+    border-left: 4px solid rgba(0, 150, 220, 0.9);
+}
+
+.loadout-about-heading h1 {
+    color: white;
+
+    font-size: 30px;
+    letter-spacing: 2px;
+
+    text-align: left;
+}
+
+.loadout-description {
+    display: block;
+
+    color: #cccccc;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   SECTION HEADINGS
+============================== */
+
+.loadout-heading {
+    width: 100%;
+
+    padding: 15px 20px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        to right,
+        rgba(0, 150, 220, 0.5),
+        transparent
+    );
+
+    border-left: 4px solid rgba(0, 150, 220, 0.9);
+}
+
+.loadout-heading h2 {
+    color: white;
+
+    font-size: 23px;
+    letter-spacing: 2px;
+
+    text-align: left;
+}
+
+
+/* ==============================
+   EDUCATION
+============================== */
+
+.loadout-education-container {
+    width: 100%;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.loadout-education-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.loadout-school-name {
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.loadout-education-year {
+    color: #aaaaaa;
+
+    font-size: 17px;
+
+    white-space: nowrap;
+}
+
+.loadout-education-course {
+    color: #cccccc;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   SKILLS
+============================== */
+
+.loadout-skills-container {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.loadout-skills-table {
+    width: 100%;
+
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.loadout-skills-table td {
+    padding: 15px 20px;
+
+    border-bottom: 1px solid rgb(0, 217, 255);
+
+    color: #cccccc;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    text-align: left;
+}
+
+.loadout-skills-table td:first-child {
+    width: 1%;
+
+    white-space: nowrap;
+
+    color: white;
+    font-weight: bold;
+
+    padding-left: 0;
+}
+
+.loadout-skills-table td:last-child {
+    padding-right: 0;
+
+    overflow-wrap: break-word;
+}
+
+
+/* ==============================
+   DOWNLOAD CV
+============================== */
+
+.loadout-cv-section {
+    display: flex;
+
+    justify-content: flex-start;
+}
+
+.loadout-download-cv {
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    background: rgba(0, 150, 220, 0.85);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    border-radius: 5px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.loadout-download-cv:hover {
+    background: rgba(0, 180, 255, 1);
+
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   CONTACT
+============================== */
+
+.loadout-contact-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px 40px;
+
+    width: 100%;
+}
+
+.loadout-contact-item h3 {
+    color: white;
+
+    font-size: 14px;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+}
+
+.loadout-contact-item span,
+.loadout-contact-item a {
+    color: #cccccc;
+
+    font-size: 16px;
+}
+
+.loadout-contact-item a {
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.loadout-contact-item a:hover {
+    color: #0096dc;
+
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   LOADOUT RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+
+    .loadout-about-heading h1 {
+        font-size: 25px;
+    }
+
+    .loadout-heading h2 {
+        font-size: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .loadout-content {
+        padding: 10px 5px;
+    }
+
+    .loadout-section {
+        margin-bottom: 25px;
+    }
+
+    .loadout-contact-container {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .loadout-education-header {
+        flex-wrap: wrap;
+
+        gap: 5px;
+    }
+
+    .loadout-skills-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .loadout-about-heading h1 {
+        font-size: 22px;
+    }
+
+    .loadout-heading h2 {
+        font-size: 18px;
+    }
+
+}

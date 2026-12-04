@@ -119,8 +119,54 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     });
 
+    // ==============================
+    // GAME DOWNLOAD
+    // ==============================
 
+    const downloadContainer =
+        document.querySelector("#game-download");
 
+    downloadContainer.innerHTML = "";
+
+    if (game.downloadType === "nil" || !game.downloadType) {
+
+    const button = document.createElement("button");
+
+    button.textContent = "DOWNLOAD NOT AVAILABLE";
+    button.classList.add("download-cv", "download-disabled");
+
+    button.disabled = true;
+
+    downloadContainer.appendChild(button);
+
+    }
+
+    else if (game.downloadType === "release") {
+
+        const button = document.createElement("a");
+
+        button.textContent = "DOWNLOAD GAME";
+        button.href = game.downloadLink;
+        button.classList.add("download-cv");
+        button.setAttribute("download", "");
+
+        downloadContainer.appendChild(button);
+
+    }
+
+    else if (game.downloadType === "tab") {
+
+        const button = document.createElement("a");
+
+        button.textContent = "VIEW / DOWNLOAD GAME";
+        button.href = game.downloadLink;
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+        button.classList.add("download-cv");
+
+        downloadContainer.appendChild(button);
+
+    }
 
     // ==============================
     // GAME SCREENSHOTS
