@@ -1125,7 +1125,7 @@ body::before {
 .loadout-cv-section {
     display: flex;
 
-    justify-content: flex-start;
+    justify-content: center;
 }
 
 .loadout-download-cv {

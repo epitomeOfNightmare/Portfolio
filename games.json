@@ -11,8 +11,8 @@
         "genre": "Tower Defense",
         "isHighlight": true,
 
-        "shortDescription": "Core Sentinel is a tower defense, protecting the ship from animatronics.",
-        "detailedDescription": "Core Sentinel is a tower defense game where players must protect their ship from waves of animatronics.\n\nPlayers must strategically defend their ship, manage their resources and prevent enemies from reaching the core.",
+        "shortDescription": "Core Sentinel is a mix of tower defense, horror and exploration, where the player scavenge for materials to build turrets protect their ship and escape.",
+        "detailedDescription": "Core Sentinel is a tower defense game where players must protect their ship from waves of animatronics.\n\nPlayers must explore the facility finding scraps to use and build turrets and upgrade them to protect their ship as try to retrieve a core.\n\nAs they explore the facility they may find blueprints to unlock higher tier turret. During the exploration phase they find keycard fragments to bring back to the ship and repair it to explore deeper into the facility, but they need to be wary as they have limited time.",
         
         "screenshots": [
             "Assets/Images/Test1.png",
@@ -24,19 +24,19 @@
         "downloadLink": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0/Game.zip"
     },
     {
-        "id": "game2",
+        "id": "galaxy-guantlet",
         "mainImage": "Assets/Images/Test3.jpg",
-        "title": "GAME TWO",
-        "role": "Programmer & Game Designer",
-        "team": "Solo",
-        "yearDeveloped": "2025 - 2026",
+        "title": "GALAXY GUANTLET",
+        "role": "Lead Programmer",
+        "team": "Team of 5",
+        "yearDeveloped": "2025 = 2026",
         "gameEngine": "Unity",
         "gameEvent": "",
-        "genre": "Puzzle",
+        "genre": "Turn Based Combat",
         "isHighlight": true,
 
-        "shortDescription": "This is the description of my second game.",
-        "detailedDescription": "Detailed description of game two.",
+        "shortDescription": "Galaxy Gauntlet uses a Reactive Turn Based Combat system, allowing the player to react to enemy attacks and avoid damage taken by the enemy during their attack phase.",
+        "detailedDescription": "Galaxy Guantlet is a singleplayer turn based fighting game, each fight is split into rounds and phases as the enemy health goes low they change their attack pattern and when either win or lose their attack pattern switch up also.\n\nHowever, during the enemy attack phase the player is able to dodge and parry attacks using the telegraphs to indentify when it will hit and where allowing them to fight longer and study how it fights without restarting over from the beginning.",
 
         "screenshots": [
             "Assets/Images/Test3.jpg",
