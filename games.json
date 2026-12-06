@@ -24,9 +24,9 @@
         "downloadLink": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0/Game.zip"
     },
     {
-        "id": "galaxy-guantlet",
-        "mainImage": "Assets/Images/Test3.jpg",
-        "title": "GALAXY GUANTLET",
+        "id": "galaxy-duel",
+        "mainImage": "Assets/Images/GD_main.jpg",
+        "title": "Galaxy Duel",
         "role": "Lead Programmer",
         "team": "Team of 5",
         "yearDeveloped": "2025 = 2026",
@@ -35,38 +35,96 @@
         "genre": "Turn Based Combat",
         "isHighlight": true,
 
-        "shortDescription": "Galaxy Gauntlet uses a Reactive Turn Based Combat system, allowing the player to react to enemy attacks and avoid damage taken by the enemy during their attack phase.",
-        "detailedDescription": "Galaxy Guantlet is a singleplayer turn based fighting game, each fight is split into rounds and phases as the enemy health goes low they change their attack pattern and when either win or lose their attack pattern switch up also.\n\nHowever, during the enemy attack phase the player is able to dodge and parry attacks using the telegraphs to indentify when it will hit and where allowing them to fight longer and study how it fights without restarting over from the beginning.",
+        "shortDescription": "Galaxy Duel uses a Reactive Turn Based Combat system, allowing the player to react to enemy attacks and avoid damage taken by the enemy during their attack phase.",
+        "detailedDescription": "Galaxy Duel is a singleplayer turn based fighting game, each fight is split into rounds and phases as the enemy health goes low they change their attack pattern and when either win or lose their attack pattern switch up also.\n\nHowever, during the enemy attack phase the player is able to dodge and parry attacks using the telegraphs to indentify when it will hit and where allowing them to fight longer and study how it fights without restarting over from the beginning.",
 
         "screenshots": [
-            "Assets/Images/Test3.jpg",
-            "Assets/Images/Test4.png"
-        ],
-
-        "downloadType": "tab",
-        "downloadLink": "https://steamdb.info/sales/history/"
-    },
-    {
-        "id": "game3",
-        "mainImage": "Assets/Images/Test5.png",
-        "title": "GAME THREE",
-        "role": "Programmer & Game Designer",
-        "team": "Solo",
-        "yearDeveloped": "2025 - 2026",
-        "gameEngine": "Unity",
-        "gameEvent": "Hello",
-        "genre": "Tower Defense",
-        "isHighlight": false,
-
-        "shortDescription": "This is the description of my third game. Introduce its mechanics and unique features.",
-        "detailedDescription": "This is where you can write the detailed description of your third game.\n\nExplain what makes the game unique and how players interact with its mechanics.\n\nYou can also include information about the tools and technologies used during development.",
-
-        "screenshots": [
-            "Assets/Images/Test4.png",
-            "Assets/Images/Test5.png"
+            "Assets/Images/GD_01.jpg",
+            "Assets/Images/GD_02.jpg",
+            "Assets/Images/GD_03.jpg",
+            "Assets/Images/GD_04.jpg",
+            "Assets/Images/GD_05.jpg"
         ],
 
         "downloadType": "release",
-        "downloadLink": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0/Game.zip"
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Galaxy_Duel/Galazy_Duel.7z"
+    },
+    {
+        "id": "dungeon-escape",
+        "mainImage": "Assets/Images/DE_main.jpg",
+        "title": "Dungeon Escape",
+        "role": "Game Developer",
+        "team": "Solo",
+        "yearDeveloped": "2024",
+        "gameEngine": "Unity",
+        "gameEvent": "",
+        "genre": "Platformer",
+        "isHighlight": false,
+
+        "shortDescription": "Collect the Gems and try to escape the dungeon, be warned you need to be attentive.",
+        "detailedDescription": "Dungeon Escape was the very first game I made in unity.\n\nI made the game using visual scripting so my knowledge of coding from my experience making website wasn't put to use and the difficulty with the small visible screen shows my inexperience making games.\n\nThis marks where I first started and my later games is able to show how much I have progressed.",
+
+        "screenshots": [
+            "Assets/Images/DE_01.jpg",
+            "Assets/Images/DE_02.jpg",
+            "Assets/Images/DE_03.jpg",
+            "Assets/Images/DE_04.jpg",
+            "Assets/Images/DE_05.jpg"
+        ],
+
+        "downloadType": "release",
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Dungeon_Escape_VScript/Dungeon_Escape.7z"
+    },
+    {
+        "id": "containment-escape",
+        "mainImage": "Assets/Images/DE_main.jpg",
+        "title": "Containment Escape",
+        "role": "Game Developer",
+        "team": "Solo",
+        "yearDeveloped": "2026",
+        "gameEngine": "Unity",
+        "gameEvent": "",
+        "genre": "Puzzle",
+        "isHighlight": false,
+
+        "shortDescription": "You control a cube in a strange containment, unfamiliar with the place you only have one goal. Escape.",
+        "detailedDescription": "Containment Escape is a puzzle game, I not very good of trying to make puzzle that is not too simple yet not too complex, so I ended up with this puzzle game.\n\nI was only restricted to use simple cube throughout the entire game, as for the puzzle I try to recall ones I have played before and made a few levels featuring each puzzle.",
+
+        "screenshots": [
+            "Assets/Images/DE_01.jpg",
+            "Assets/Images/DE_02.jpg",
+            "Assets/Images/DE_03.jpg",
+            "Assets/Images/DE_04.jpg",
+            "Assets/Images/DE_05.jpg"
+        ],
+
+        "downloadType": "release",
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Dungeon_Escape_VScript/Dungeon_Escape.7z"
+    },
+    {
+        "id": "lamented-excursion",
+        "mainImage": "Assets/Images/DE_main.jpg",
+        "title": "Lamented Excursion",
+        "role": "Lead Programmer",
+        "team": "Team of 2",
+        "yearDeveloped": "2025 - 2026",
+        "gameEngine": "Unity",
+        "gameEvent": "",
+        "genre": "Boss Rush",
+        "isHighlight": false,
+
+        "shortDescription": "2 people stuck in a random dungeon, 1 a mage, another a gunner, both just met yet your intrigued by whats in a dungeon, hunt down the bosses and go deeper.",
+        "detailedDescription": "Lamented Excursion is my first attempt on a multiplayer game, I was restricted to make it splitscreen local co-op.\n\nI worked together with another programmer, I focus more on the weapon functionality while he worked on the boss.\n\nSince both of us were programmer the assets were free asset found on the unity asset store but the boss we couldn't find a good game ready one so we ended up with a cube boss.",
+
+        "screenshots": [
+            "Assets/Images/DE_01.jpg",
+            "Assets/Images/DE_02.jpg",
+            "Assets/Images/DE_03.jpg",
+            "Assets/Images/DE_04.jpg",
+            "Assets/Images/DE_05.jpg"
+        ],
+
+        "downloadType": "release",
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Dungeon_Escape_VScript/Dungeon_Escape.7z"
     }
 ]
