@@ -1,7 +1,7 @@
 [
     {
         "id": "core-sentinel",
-        "mainImage": "Assets/Images/Test1.png",
+        "mainImage": "Assets/Images/Core_Sentinel/CS_main.jpg",
         "title": "Core Sentinel",
         "role": "Programmer & Game Designer",
         "team": "Team of 8",
@@ -15,9 +15,17 @@
         "detailedDescription": "Core Sentinel is a tower defense game where players must protect their ship from waves of animatronics.\n\nPlayers must explore the facility finding scraps to use and build turrets and upgrade them to protect their ship as try to retrieve a core.\n\nAs they explore the facility they may find blueprints to unlock higher tier turret. During the exploration phase they find keycard fragments to bring back to the ship and repair it to explore deeper into the facility, but they need to be wary as they have limited time.",
         
         "screenshots": [
-            "Assets/Images/Test1.png",
-            "Assets/Images/Test2.jpg",
-            "Assets/Images/Test3.jpg"
+            "Assets/Images/Core_Sentinel/CS_01.jpg",
+            "Assets/Images/Core_Sentinel/CS_02.jpg",
+            "Assets/Images/Core_Sentinel/CS_03.jpg",
+            "Assets/Images/Core_Sentinel/CS_04.jpg",
+            "Assets/Images/Core_Sentinel/CS_05.jpg",
+            "Assets/Images/Core_Sentinel/CS_06.jpg",
+            "Assets/Images/Core_Sentinel/CS_07.jpg",
+            "Assets/Images/Core_Sentinel/CS_08.jpg",
+            "Assets/Images/Core_Sentinel/CS_09.jpg",
+            "Assets/Images/Core_Sentinel/CS_10.jpg",
+            "Assets/Images/Core_Sentinel/CS_11.jpg"
         ],
 
         "downloadType": "nil",
@@ -25,7 +33,7 @@
     },
     {
         "id": "galaxy-duel",
-        "mainImage": "Assets/Images/GD_main.jpg",
+        "mainImage": "Assets/Images/Galaxy_Duel/GD_main.jpg",
         "title": "Galaxy Duel",
         "role": "Lead Programmer",
         "team": "Team of 5",
@@ -39,11 +47,11 @@
         "detailedDescription": "Galaxy Duel is a singleplayer turn based fighting game, each fight is split into rounds and phases as the enemy health goes low they change their attack pattern and when either win or lose their attack pattern switch up also.\n\nHowever, during the enemy attack phase the player is able to dodge and parry attacks using the telegraphs to indentify when it will hit and where allowing them to fight longer and study how it fights without restarting over from the beginning.",
 
         "screenshots": [
-            "Assets/Images/GD_01.jpg",
-            "Assets/Images/GD_02.jpg",
-            "Assets/Images/GD_03.jpg",
-            "Assets/Images/GD_04.jpg",
-            "Assets/Images/GD_05.jpg"
+            "Assets/Images/Galaxy_Duel/GD_01.jpg",
+            "Assets/Images/Galaxy_Duel/GD_02.jpg",
+            "Assets/Images/Galaxy_Duel/GD_03.jpg",
+            "Assets/Images/Galaxy_Duel/GD_04.jpg",
+            "Assets/Images/Galaxy_Duel/GD_05.jpg"
         ],
 
         "downloadType": "release",
@@ -51,7 +59,7 @@
     },
     {
         "id": "dungeon-escape",
-        "mainImage": "Assets/Images/DE_main.jpg",
+        "mainImage": "Assets/Images/Dungeon_Escape/DE_main.jpg",
         "title": "Dungeon Escape",
         "role": "Game Developer",
         "team": "Solo",
@@ -65,11 +73,11 @@
         "detailedDescription": "Dungeon Escape was the very first game I made in unity.\n\nI made the game using visual scripting so my knowledge of coding from my experience making website wasn't put to use and the difficulty with the small visible screen shows my inexperience making games.\n\nThis marks where I first started and my later games is able to show how much I have progressed.",
 
         "screenshots": [
-            "Assets/Images/DE_01.jpg",
-            "Assets/Images/DE_02.jpg",
-            "Assets/Images/DE_03.jpg",
-            "Assets/Images/DE_04.jpg",
-            "Assets/Images/DE_05.jpg"
+            "Assets/Images/Dungeon_Escape/DE_01.jpg",
+            "Assets/Images/Dungeon_Escape/DE_02.jpg",
+            "Assets/Images/Dungeon_Escape/DE_03.jpg",
+            "Assets/Images/Dungeon_Escape/DE_04.jpg",
+            "Assets/Images/Dungeon_Escape/DE_05.jpg"
         ],
 
         "downloadType": "release",
@@ -77,7 +85,7 @@
     },
     {
         "id": "containment-escape",
-        "mainImage": "Assets/Images/CE_main.jpg",
+        "mainImage": "Assets/Images/Containment_Escape/CE_main.jpg",
         "title": "Containment Escape",
         "role": "Game Developer",
         "team": "Solo",
@@ -91,10 +99,10 @@
         "detailedDescription": "Containment Escape is a puzzle game, I not very good of trying to make puzzle that is not too simple yet not too complex, so I ended up with this puzzle game.\n\nI was only restricted to use simple cube throughout the entire game, as for the puzzle I try to recall ones I have played before and made a few levels featuring each puzzle.",
 
         "screenshots": [
-            "Assets/Images/CE_01.jpg",
-            "Assets/Images/CE_02.jpg",
-            "Assets/Images/CE_03.jpg",
-            "Assets/Images/CE_04.jpg"
+            "Assets/Images/Containment_Escape/CE_01.jpg",
+            "Assets/Images/Containment_Escape/CE_02.jpg",
+            "Assets/Images/Containment_Escape/CE_03.jpg",
+            "Assets/Images/Containment_Escape/CE_04.jpg"
         ],
 
         "downloadType": "release",
@@ -102,7 +110,7 @@
     },
     {
         "id": "lamented-excursion",
-        "mainImage": "Assets/Images/LE_main.jpg",
+        "mainImage": "Assets/Images/Lamented_Excursion/LE_main.jpg",
         "title": "Lamented Excursion",
         "role": "Lead Programmer",
         "team": "Team of 2",
@@ -116,12 +124,12 @@
         "detailedDescription": "Lamented Excursion is my first attempt on a multiplayer game, I was restricted to make it splitscreen local co-op.\n\nI worked together with another programmer, I focus more on the weapon functionality while he worked on the boss.\n\nSince both of us were programmer the assets were free asset found on the unity asset store but the boss we couldn't find a good game ready one so we ended up with a cube boss.",
 
         "screenshots": [
-            "Assets/Images/LE_01.jpg",
-            "Assets/Images/LE_02.jpg",
-            "Assets/Images/LE_03.jpg",
-            "Assets/Images/LE_04.jpg",
-            "Assets/Images/LE_05.jpg",
-            "Assets/Images/LE_06.jpg"
+            "Assets/Images/Lamented_Excursion/LE_01.jpg",
+            "Assets/Images/Lamented_Excursion/LE_02.jpg",
+            "Assets/Images/Lamented_Excursion/LE_03.jpg",
+            "Assets/Images/Lamented_Excursion/LE_04.jpg",
+            "Assets/Images/Lamented_Excursion/LE_05.jpg",
+            "Assets/Images/Lamented_Excursion/LE_06.jpg"
         ],
 
         "downloadType": "release",
