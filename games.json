@@ -77,7 +77,7 @@
     },
     {
         "id": "containment-escape",
-        "mainImage": "Assets/Images/DE_main.jpg",
+        "mainImage": "Assets/Images/CE_main.jpg",
         "title": "Containment Escape",
         "role": "Game Developer",
         "team": "Solo",
@@ -91,19 +91,18 @@
         "detailedDescription": "Containment Escape is a puzzle game, I not very good of trying to make puzzle that is not too simple yet not too complex, so I ended up with this puzzle game.\n\nI was only restricted to use simple cube throughout the entire game, as for the puzzle I try to recall ones I have played before and made a few levels featuring each puzzle.",
 
         "screenshots": [
-            "Assets/Images/DE_01.jpg",
-            "Assets/Images/DE_02.jpg",
-            "Assets/Images/DE_03.jpg",
-            "Assets/Images/DE_04.jpg",
-            "Assets/Images/DE_05.jpg"
+            "Assets/Images/CE_01.jpg",
+            "Assets/Images/CE_02.jpg",
+            "Assets/Images/CE_03.jpg",
+            "Assets/Images/CE_04.jpg"
         ],
 
         "downloadType": "release",
-        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Dungeon_Escape_VScript/Dungeon_Escape.7z"
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Containment_Escape/Containment_Escape.7z"
     },
     {
         "id": "lamented-excursion",
-        "mainImage": "Assets/Images/DE_main.jpg",
+        "mainImage": "Assets/Images/LE_main.jpg",
         "title": "Lamented Excursion",
         "role": "Lead Programmer",
         "team": "Team of 2",
@@ -117,14 +116,15 @@
         "detailedDescription": "Lamented Excursion is my first attempt on a multiplayer game, I was restricted to make it splitscreen local co-op.\n\nI worked together with another programmer, I focus more on the weapon functionality while he worked on the boss.\n\nSince both of us were programmer the assets were free asset found on the unity asset store but the boss we couldn't find a good game ready one so we ended up with a cube boss.",
 
         "screenshots": [
-            "Assets/Images/DE_01.jpg",
-            "Assets/Images/DE_02.jpg",
-            "Assets/Images/DE_03.jpg",
-            "Assets/Images/DE_04.jpg",
-            "Assets/Images/DE_05.jpg"
+            "Assets/Images/LE_01.jpg",
+            "Assets/Images/LE_02.jpg",
+            "Assets/Images/LE_03.jpg",
+            "Assets/Images/LE_04.jpg",
+            "Assets/Images/LE_05.jpg",
+            "Assets/Images/LE_06.jpg"
         ],
 
         "downloadType": "release",
-        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Dungeon_Escape_VScript/Dungeon_Escape.7z"
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Lamented_Excursion/Lamented_Excursion.7z"
     }
 ]
