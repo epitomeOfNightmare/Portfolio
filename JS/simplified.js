@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     games.forEach((game) => {
 
         const section = document.createElement("section");
-        section.className = "segment";
+        section.className = "segment highlight-project";
 
         // Background image
         const background = document.createElement("div");
@@ -165,7 +165,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         role.style.fontWeight = "bold";
 
         // Game description
-        const description = document.createElement("span");
+        const description = document.createElement("p");
+        description.className = "highlight-description";
         description.textContent = game.shortDescription;
 
         // Assemble text

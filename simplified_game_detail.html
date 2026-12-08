@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solist Start Menu</title>
-    <link rel="stylesheet" href="CSS/simplified.css">
+    <link rel="stylesheet" href="CSS/simplified_game_archive.css">
     <script src="JS/simplified_game_detail.js" defer></script>
 </head>
 <body>
@@ -37,16 +37,12 @@
             <h1 id="game-title">Loading Game...</h1>
         </section>
 
-        <!-- GAME MAIN IMAGE -->
+        <!-- GAME MAIN MEDIA -->
         <section class="game-carousel">
 
-            <div class="game-slide">
+            <div class="game-slide" id="game-main-media">
 
-                <img
-                    id="game-main-image"
-                    class="game-background"
-                    src=""
-                    alt="Game image">
+                <!-- JavaScript generates image or video here -->
 
             </div>
 
@@ -75,13 +71,18 @@
             </div>
 
             <div class="project-info-item">
-                <h3>YEAR</h3>
-                <span id="game-year"></span>
+                <h3>GENRE</h3>
+                <span id="game-genre"></span>
             </div>
 
             <div class="project-info-item">
-                <h3>GENRE</h3>
-                <span id="game-genre"></span>
+                <h3>GAME ENGINE</h3>
+                <span id="game-engine"></span>
+            </div>
+
+            <div class="project-info-item">
+                <h3>PLATFORM</h3>
+                <span id="game-platform"></span>
             </div>
 
         </section>
@@ -90,6 +91,33 @@
         <section class="game-download-section">
 
             <div id="game-download"></div>
+
+        </section>
+
+        <!-- GAME TRAILER -->
+        <section id="game-trailer-section" hidden>
+
+            <section class="page-heading">
+                <h1>TRAILER</h1>
+            </section>
+
+            <section class="game-video-container">
+                <div id="game-trailer"></div>
+            </section>
+
+        </section>
+
+
+        <!-- GAMEPLAY VIDEOS -->
+        <section id="gameplay-section" hidden>
+
+            <section class="page-heading">
+                <h1>GAMEPLAY</h1>
+            </section>
+
+            <section id="gameplays" class="game-video-container">
+                <!-- JavaScript generates gameplay videos here -->
+            </section>
 
         </section>
 

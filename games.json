@@ -2,11 +2,15 @@
     {
         "id": "core-sentinel",
         "mainImage": "Assets/Images/Core_Sentinel/CS_main.jpg",
+        "mainVideo": "",
+        "trailer": "",
+
         "title": "Core Sentinel",
         "role": "Programmer & Game Designer",
         "team": "Team of 8",
-        "yearDeveloped": "2025 - 2026",
+        "yearDeveloped": "2026",
         "gameEngine": "Unity",
+        "platform": "PC",
         "gameEvent": "",
         "genre": "Tower Defense",
         "isHighlight": true,
@@ -27,18 +31,25 @@
             "Assets/Images/Core_Sentinel/CS_10.jpg",
             "Assets/Images/Core_Sentinel/CS_11.jpg"
         ],
+        "gameplays": [
+            ""
+        ],
 
-        "downloadType": "nil",
-        "downloadLink": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0/Game.zip"
+        "downloadType": "release",
+        "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Core_Sentinel/Core_Sentinel.7z"
     },
     {
         "id": "galaxy-duel",
         "mainImage": "Assets/Images/Galaxy_Duel/GD_main.jpg",
+        "mainVideo": "",
+        "trailer": "",
+
         "title": "Galaxy Duel",
         "role": "Lead Programmer",
         "team": "Team of 5",
-        "yearDeveloped": "2025 = 2026",
+        "yearDeveloped": "2025",
         "gameEngine": "Unity",
+        "platform": "PC",
         "gameEvent": "",
         "genre": "Turn Based Combat",
         "isHighlight": true,
@@ -53,6 +64,9 @@
             "Assets/Images/Galaxy_Duel/GD_04.jpg",
             "Assets/Images/Galaxy_Duel/GD_05.jpg"
         ],
+        "gameplays": [
+            ""
+        ],
 
         "downloadType": "release",
         "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Galaxy_Duel/Galazy_Duel.7z"
@@ -60,11 +74,15 @@
     {
         "id": "dungeon-escape",
         "mainImage": "Assets/Images/Dungeon_Escape/DE_main.jpg",
+        "mainVideo": "",
+        "trailer": "",
+
         "title": "Dungeon Escape",
         "role": "Game Developer",
         "team": "Solo",
         "yearDeveloped": "2024",
         "gameEngine": "Unity",
+        "platform": "PC",
         "gameEvent": "",
         "genre": "Platformer",
         "isHighlight": false,
@@ -79,6 +97,9 @@
             "Assets/Images/Dungeon_Escape/DE_04.jpg",
             "Assets/Images/Dungeon_Escape/DE_05.jpg"
         ],
+        "gameplays": [
+            ""
+        ],
 
         "downloadType": "release",
         "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Dungeon_Escape_VScript/Dungeon_Escape.7z"
@@ -86,11 +107,15 @@
     {
         "id": "containment-escape",
         "mainImage": "Assets/Images/Containment_Escape/CE_main.jpg",
+        "mainVideo": "",
+        "trailer": "",
+
         "title": "Containment Escape",
         "role": "Game Developer",
         "team": "Solo",
-        "yearDeveloped": "2026",
+        "yearDeveloped": "2025",
         "gameEngine": "Unity",
+        "platform": "PC",
         "gameEvent": "",
         "genre": "Puzzle",
         "isHighlight": false,
@@ -104,6 +129,9 @@
             "Assets/Images/Containment_Escape/CE_03.jpg",
             "Assets/Images/Containment_Escape/CE_04.jpg"
         ],
+        "gameplays": [
+            ""
+        ],
 
         "downloadType": "release",
         "downloadLink": "https://github.com/epitomeOfNightmare/Portfolio/releases/download/Containment_Escape/Containment_Escape.7z"
@@ -111,13 +139,17 @@
     {
         "id": "lamented-excursion",
         "mainImage": "Assets/Images/Lamented_Excursion/LE_main.jpg",
+        "mainVideo": "",
+        "trailer": "",
+        
         "title": "Lamented Excursion",
         "role": "Lead Programmer",
         "team": "Team of 2",
-        "yearDeveloped": "2025 - 2026",
+        "yearDeveloped": "2026",
         "gameEngine": "Unity",
+        "platform": "PC",
         "gameEvent": "",
-        "genre": "Boss Rush",
+        "genre": "Action",
         "isHighlight": false,
 
         "shortDescription": "2 people stuck in a random dungeon, 1 a mage, another a gunner, both just met yet your intrigued by whats in a dungeon, hunt down the bosses and go deeper.",
@@ -130,6 +162,9 @@
             "Assets/Images/Lamented_Excursion/LE_04.jpg",
             "Assets/Images/Lamented_Excursion/LE_05.jpg",
             "Assets/Images/Lamented_Excursion/LE_06.jpg"
+        ],
+        "gameplays": [
+            ""
         ],
 
         "downloadType": "release",

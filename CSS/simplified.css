@@ -136,6 +136,7 @@ body::before {
 }
 
 
+
 /* ==============================
    SEGMENT
 ============================== */
@@ -199,10 +200,6 @@ body::before {
     opacity: 1;
 }
 
-.background-image.fade-out {
-    opacity: 0;
-}
-
 .segment-overlay {
     position: absolute;
     inset: 0;
@@ -214,7 +211,11 @@ body::before {
     pointer-events: none;
 }
 
-/* Content Above Everything */
+
+/* ==============================
+   SEGMENT CONTENT
+============================== */
+
 .segment-content {
     position: relative;
     z-index: 1;
@@ -222,27 +223,14 @@ body::before {
     width: 100%;
     max-width: 1400px;
 
-    margin: 0 auto;
+    margin: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
 }
-
-.intro-text {
-    max-width: 250px;
-    text-align: left;
-}
-
-.intro-text h1 {
-    font-size: 36px;
-    margin-bottom: 20px;
-    color: white;
-}
-
-.intro-text p {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #cccccc;
-}
-
-
 
 /* Segment Background */
 
@@ -261,31 +249,12 @@ body::before {
 
 
 /* ==============================
-   SEGMENT CONTENT
-============================== */
-
-.segment-content {
-    width: 100%;
-    max-width: 1400px;
-
-    margin: 0 10px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-}
-
-
-/* ==============================
    TEXT
 ============================== */
 
 .intro-text,
 .segment-text {
     flex: 1;
-
     text-align: left;
 }
 
@@ -307,62 +276,14 @@ body::before {
 
 
 /* ==============================
-   MEDIA DISPLAY
+   PERSONAL STYLING
 ============================== */
 
-.segment-media {
-    flex: 1;
-
-    max-width: 550px;
-    width: 100%;
-
-    overflow: hidden;
-
-    border-radius: 12px;
-}
-
-
-/* Images */
-
-.media-image {
-    display: block;
-
-    width: 100%;
-    height: 320px;
-
-    object-fit: cover;
-
-    opacity: 1;
-
-    transition: opacity 0.8s ease;
-}
-
-
-/* Image Transition */
-
-.media-image.fade-out {
-    opacity: 0;
-}
-
-
-/* Videos */
-
-.media-video {
-    display: block;
-
-    width: 100%;
-    height: 320px;
-
-    object-fit: cover;
-}
-
-/* =============================
-    PERSONAL STYLING (others are AI, I still plan on using AI but I'm going to tailor it since I'm rushing now)
-============================== */
 .segment-divider {
     width: 100%;
     text-align: center;
 }
+
 
 /* ==============================
    RESPONSIVE DESIGN
@@ -376,24 +297,13 @@ body::before {
 
     .segment-content {
         flex-direction: column;
-
         align-items: flex-start;
-
         gap: 30px;
     }
 
     .intro-text h1,
     .segment-text h2 {
         font-size: 28px;
-    }
-
-    .segment-media {
-        max-width: 100%;
-    }
-
-    .media-image,
-    .media-video {
-        height: 240px;
     }
 
 }
@@ -453,105 +363,6 @@ Games page
 
     text-align: left;
 }
-
-/* Role */
-
-#game-short-description {
-    display: block;
-
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-
-    margin-bottom: 12px;
-}
-
-/* Detailed Description */
-
-.game-detail-text {
-    display: block;
-
-    color: #cccccc;
-    font-size: 17px;
-    line-height: 1.25;
-
-    margin-bottom: 8px;
-}
-
-.game-detail-text:last-child {
-    margin-bottom: 0;
-}
-
-
-/* ==============================
-   PROJECT INFORMATION
-============================== */
-
-.game-project-info {
-    max-width: 1000px;
-    width: 100%;
-    margin: 0 auto 40px;
-    padding: 20px 25px;
-
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-
-    text-align: left;
-}
-
-.project-info-item h3 {
-    color: white;
-    font-size: 20px;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-.project-info-item span {
-    color: white;
-    font-size: 14px;
-}
-
-/* ==============================
-   PROJECT INFO RESPONSIVE
-============================== */
-
-@media (max-width: 550px) {
-    .game-project-info {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px 15px;
-    }
-}
-
-/* ==============================
-   GAME DOWNLOAD
-============================== */
-
-.game-download-section {
-    width: 100%;
-    margin: 0 auto 50px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-}
-
-#game-download {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Unavailable Message */
-
-.download-unavailable {
-    color: #888888;
-    font-size: 15px;
-    font-style: italic;
-}
-
 
 /* ==============================
    GAME CAROUSEL
@@ -868,13 +679,6 @@ Games page
     padding: 15px 5px;
 }
 
-
-.game-card-caption p {
-    color: #cccccc;
-    font-size: 16px;
-}
-
-
 /* ==============================
    GENRE FILTER CONTAINER
 ============================== */
@@ -1163,29 +967,6 @@ ABOUT ME PAGE
     transform: translateY(-3px);
 }
 
-
-/* ==============================
-   DISABLED DOWNLOAD BUTTON
-============================== */
-
-.download-disabled {
-    background: rgba(100, 100, 100, 0.6);
-    color: #aaaaaa;
-
-    border: none;
-
-    cursor: not-allowed;
-
-    opacity: 0.7;
-    transform: none;
-}
-
-.download-disabled:hover {
-    background: rgba(100, 100, 100, 0.6);
-    transform: none;
-}
-
-
 /* ==============================
    EDUCATION
 ============================== */
@@ -1351,6 +1132,206 @@ ABOUT ME PAGE
 
         font-size: 22px;
 
+    }
+
+}
+
+
+/* ==============================
+   HOMEPAGE HIGHLIGHT PROJECTS
+============================== */
+
+#key-projects-container {
+    width: 100%;
+    padding: 20px 7%;
+}
+
+/* Individual Project Card */
+
+.highlight-project {
+    position: relative;
+
+    width: 100%;
+    min-height: 420px;
+
+    margin: 35px auto;
+    padding: 50px;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    isolation: isolate;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.highlight-project:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+}
+
+/* Background Image */
+
+.highlight-project .segment-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.highlight-project .background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gradient Overlay */
+
+.highlight-project .segment-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.80) 45%,
+        rgba(0, 0, 0, 0.35) 100%
+    );
+}
+
+/* Content */
+
+.highlight-project .segment-content {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Text */
+
+.highlight-project .segment-text {
+    flex: 1;
+    max-width: 650px;
+
+    text-align: left;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+/* Game Title */
+
+.highlight-project .segment-text > span:first-child {
+    color: white;
+
+    font-size: 40px;
+    font-weight: bold;
+
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* Category */
+
+.highlight-project .segment-text > span:nth-of-type(2) {
+    color: #38bdf8 !important;
+
+    font-size: 16px !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Role */
+
+.highlight-project .segment-text p:not(.highlight-description) {
+    color: white;
+
+    font-size: 18px !important;
+    font-weight: bold;
+
+    text-shadow: 0 2px 8px black;
+}
+
+/* Description */
+
+.highlight-project .highlight-description {
+    color: #eeeeee;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    max-width: 550px;
+
+    text-shadow: 0 2px 6px black;
+}
+
+/* View Details Button */
+
+.highlight-project .game-button {
+    margin-top: 25px;
+
+    padding: 13px 28px;
+
+    background: #0096dc;
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    border-radius: 6px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.highlight-project .game-button:hover {
+    background: #00b4ff;
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    #key-projects-container {
+        padding: 15px 5%;
+    }
+
+    .highlight-project {
+        min-height: 400px;
+        padding: 30px 25px;
+
+        margin: 25px auto;
+    }
+
+    .highlight-project .segment-text > span:first-child {
+        font-size: 30px;
+    }
+
+    .highlight-project .segment-overlay {
+        background: rgba(0, 0, 0, 0.78);
+    }
+
+    .highlight-project .highlight-description {
+        font-size: 14px;
     }
 
 }

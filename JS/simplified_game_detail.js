@@ -1,5 +1,4 @@
 
-// Found at the individual game detail page
 document.addEventListener("DOMContentLoaded", async () => {
 
     // ==============================
@@ -7,19 +6,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==============================
 
     const parameters = new URLSearchParams(window.location.search);
-
     const gameID = parameters.get("game");
-
-    console.log("Selected Game ID:", gameID);
 
     const titleElement = document.querySelector("#game-title");
 
     if (!gameID) {
-
         titleElement.textContent = "No Game Selected";
         console.error("No game ID was provided in the URL.");
         return;
-
     }
 
 
@@ -34,12 +28,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         const response = await fetch("games.json");
 
         if (!response.ok) {
-            throw new Error("Failed to load games_highlight.json. Status: " + response.status);
+            throw new Error("Failed to load games.json");
         }
 
         games = await response.json();
-
-        console.log("Games loaded:", games);
 
     } catch (error) {
 
@@ -56,15 +48,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const game = games.find(item => item.id === gameID);
 
-    console.log("Matching Game:", game);
-
     if (!game) {
 
         titleElement.textContent = "Game Not Found";
 
         console.error("No matching game ID:", gameID);
-        console.log("Available IDs:", games.map(item => item.id));
-
         return;
 
     }
@@ -78,24 +66,169 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     titleElement.textContent = game.title;
 
-    const mainImage = document.querySelector("#game-main-image");
-
-    mainImage.src = game.mainImage;
-    mainImage.alt = game.title;
-
     document.querySelector("#game-short-description").textContent =
-    "Role: " + game.role;
+        "Role: " + (game.role || "Not specified");
 
     document.querySelector("#game-team").textContent =
-        game.team;
-
-    document.querySelector("#game-year").textContent =
-        game.yearDeveloped;
+        game.team || "Not specified";
 
     document.querySelector("#game-genre").textContent =
-        game.genre;
-    
-    
+        game.genre || "Not specified";
+
+    document.querySelector("#game-engine").textContent =
+        game.gameEngine || "Not specified";
+
+    document.querySelector("#game-platform").textContent =
+        game.platform || "Not specified";
+
+
+    // ==============================
+    // YOUTUBE URL DETECTION
+    // ==============================
+
+    function getYouTubeEmbedURL(source) {
+
+        try {
+
+            const url = new URL(source);
+
+            let videoID = "";
+
+            if (url.hostname === "youtu.be") {
+
+                videoID = url.pathname.slice(1).split("/")[0];
+
+            }
+
+            else if (
+                url.hostname === "youtube.com" ||
+                url.hostname === "www.youtube.com" ||
+                url.hostname === "m.youtube.com"
+            ) {
+
+                if (url.pathname === "/watch") {
+                    videoID = url.searchParams.get("v") || "";
+                }
+
+                else if (
+                    url.pathname.startsWith("/embed/") ||
+                    url.pathname.startsWith("/shorts/")
+                ) {
+
+                    videoID = url.pathname.split("/")[2] || "";
+
+                }
+
+            }
+
+            if (!/^[a-zA-Z0-9_-]{11}$/.test(videoID)) {
+                return null;
+            }
+
+            return "https://www.youtube-nocookie.com/embed/" + videoID;
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+
+    // ==============================
+    // CREATE VIDEO OR YOUTUBE EMBED
+    // ==============================
+
+    function createMedia(source, title, isMain = false) {
+
+        const youtubeURL = getYouTubeEmbedURL(source);
+
+        // YouTube video
+
+        if (youtubeURL) {
+
+            const iframe = document.createElement("iframe");
+
+            iframe.src = youtubeURL;
+            iframe.title = title;
+
+            iframe.className = isMain
+                ? "main-game-embed"
+                : "game-video-embed";
+
+            iframe.allow =
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+            iframe.referrerPolicy =
+                "strict-origin-when-cross-origin";
+
+            iframe.allowFullscreen = true;
+
+            return iframe;
+
+        }
+
+        // Local video
+
+        const video = document.createElement("video");
+
+        video.src = source;
+        video.controls = true;
+        video.preload = "metadata";
+        video.playsInline = true;
+
+        video.className = isMain
+            ? "main-game-video"
+            : "game-video";
+
+        video.setAttribute("aria-label", title);
+
+        if (isMain && game.mainImage) {
+            video.poster = game.mainImage;
+        }
+
+        return video;
+
+    }
+
+
+    // ==============================
+    // MAIN MEDIA
+    // VIDEO OR IMAGE FALLBACK
+    // ==============================
+
+    const mainMediaContainer =
+        document.querySelector("#game-main-media");
+
+    mainMediaContainer.innerHTML = "";
+
+    if (game.mainVideo && game.mainVideo.trim() !== "") {
+
+        const mainVideo = createMedia(
+            game.mainVideo,
+            game.title + " main video",
+            true
+        );
+
+        mainMediaContainer.appendChild(mainVideo);
+
+    }
+
+    else {
+
+        const image = document.createElement("img");
+
+        image.src = game.mainImage;
+        image.alt = game.title;
+
+        image.className = "game-background";
+
+        mainMediaContainer.appendChild(image);
+
+    }
+
+
     // ==============================
     // DETAILED DESCRIPTION
     // ==============================
@@ -105,19 +238,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     detailedDescription.innerHTML = "";
 
-    const paragraphs = game.detailedDescription.split("\n\n");
+    const paragraphs = (game.detailedDescription || "").split("\n\n");
 
     paragraphs.forEach(paragraph => {
+
+        if (!paragraph.trim()) return;
 
         const span = document.createElement("span");
 
         span.classList.add("game-detail-text");
-
         span.textContent = paragraph;
 
         detailedDescription.appendChild(span);
 
     });
+
 
     // ==============================
     // GAME DOWNLOAD
@@ -130,14 +265,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (game.downloadType === "nil" || !game.downloadType) {
 
-    const button = document.createElement("button");
+        const button = document.createElement("button");
 
-    button.textContent = "DOWNLOAD NOT AVAILABLE";
-    button.classList.add("download-cv", "download-disabled");
+        button.textContent = "DOWNLOAD NOT AVAILABLE";
 
-    button.disabled = true;
+        button.classList.add(
+            "download-cv",
+            "download-disabled"
+        );
 
-    downloadContainer.appendChild(button);
+        button.disabled = true;
+
+        downloadContainer.appendChild(button);
 
     }
 
@@ -168,6 +307,81 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+
+    // ==============================
+    // GAME TRAILER
+    // ==============================
+
+    const trailerSection =
+        document.querySelector("#game-trailer-section");
+
+    const trailerContainer =
+        document.querySelector("#game-trailer");
+
+    trailerContainer.innerHTML = "";
+
+    if (game.trailer && game.trailer.trim() !== "") {
+
+        trailerSection.hidden = false;
+
+        const trailer = createMedia(
+            game.trailer,
+            game.title + " trailer"
+        );
+
+        trailerContainer.appendChild(trailer);
+
+    }
+
+    else {
+
+        trailerSection.hidden = true;
+
+    }
+
+
+    // ==============================
+    // GAMEPLAY VIDEOS
+    // ==============================
+
+    const gameplaySection =
+        document.querySelector("#gameplay-section");
+
+    const gameplayContainer =
+        document.querySelector("#gameplays");
+
+    gameplayContainer.innerHTML = "";
+
+    const gameplays = Array.isArray(game.gameplays)
+        ? game.gameplays.filter(
+            source => typeof source === "string" && source.trim() !== ""
+        )
+        : [];
+
+    if (gameplays.length > 0) {
+
+        gameplaySection.hidden = false;
+
+        gameplays.forEach((source, index) => {
+
+            const gameplay = createMedia(
+                source,
+                game.title + " gameplay " + (index + 1)
+            );
+
+            gameplayContainer.appendChild(gameplay);
+
+        });
+
+    }
+
+    else {
+
+        gameplaySection.hidden = true;
+
+    }
+
+
     // ==============================
     // GAME SCREENSHOTS
     // ==============================
@@ -177,17 +391,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     screenshotContainer.innerHTML = "";
 
-    game.screenshots.forEach((screenshot, index) => {
+    const screenshots = Array.isArray(game.screenshots)
+        ? game.screenshots
+        : [];
+
+    screenshots.forEach((screenshot, index) => {
+
+        if (!screenshot || !screenshot.trim()) return;
 
         const image = document.createElement("img");
 
         image.src = screenshot;
         image.alt = game.title + " screenshot " + (index + 1);
 
-        image.style.width = "280px";
-        image.style.height = "280px";
-        image.style.objectFit = "cover";
-        image.style.borderRadius = "10px";
+        image.classList.add("game-screenshot");
 
         screenshotContainer.appendChild(image);
 
