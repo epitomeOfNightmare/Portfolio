@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             nextImageElement.src = images[nextIndex];
 
-        }, 5000);
+        }, 3000);
 
     });
 

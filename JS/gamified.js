@@ -58,6 +58,79 @@ document.addEventListener("DOMContentLoaded", () => {
     const missionImages =
         document.querySelector("#mission-images");
 
+    const missionEngine =
+        document.querySelector("#mission-engine");
+
+    const missionPlatform =
+        document.querySelector("#mission-platform");
+
+    const missionIntroductionCarousel =
+        document.querySelector("#mission-introduction-carousel");
+
+    const missionRecordingsCarousel =
+        document.querySelector("#mission-recordings-carousel");
+
+        
+    /* ==============================
+    IMAGE LIGHTBOX
+    ============================== */
+
+    function openMissionLightbox(source, title) {
+
+        // Remove existing overlay
+
+        const existing =
+            document.querySelector(".mission-lightbox");
+
+        if (existing) {
+            existing.remove();
+        }
+
+
+        // CREATE OVERLAY
+
+        const overlay = document.createElement("div");
+
+        overlay.className = "mission-lightbox";
+
+
+        // CREATE IMAGE
+
+        const image = document.createElement("img");
+
+        image.src = source;
+        image.alt = title;
+
+
+        overlay.appendChild(image);
+
+        document.body.appendChild(overlay);
+
+
+        // CLICK ANYWHERE TO CLOSE
+
+        overlay.addEventListener("click", () => {
+
+            overlay.remove();
+
+        });
+
+    }
+
+
+    // CLOSE WITH ESCAPE KEY
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            document.querySelector(
+                ".mission-lightbox"
+            )?.remove();
+
+        }
+
+    });
 
     // ==============================
     // GAME DATA
@@ -255,6 +328,362 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    /* ==============================
+    YOUTUBE URL DETECTION
+    ============================== */
+
+    function getYouTubeEmbedURL(source, autoplay = false) {
+
+        try {
+
+            const url = new URL(source);
+
+            let videoID = "";
+
+            if (url.hostname === "youtu.be") {
+
+                videoID = url.pathname.slice(1).split("/")[0];
+
+            }
+
+            else if (
+                [
+                    "youtube.com",
+                    "www.youtube.com",
+                    "m.youtube.com",
+                    "youtube-nocookie.com",
+                    "www.youtube-nocookie.com"
+                ].includes(url.hostname)
+            ) {
+
+                if (url.pathname === "/watch") {
+
+                    videoID = url.searchParams.get("v") || "";
+
+                }
+
+                else if (
+                    url.pathname.startsWith("/embed/") ||
+                    url.pathname.startsWith("/shorts/")
+                ) {
+
+                    videoID = url.pathname.split("/")[2] || "";
+
+                }
+
+            }
+
+            if (!/^[a-zA-Z0-9_-]{11}$/.test(videoID)) {
+                return null;
+            }
+
+            const parameters = new URLSearchParams({
+                controls: autoplay ? "0" : "1",
+                autoplay: autoplay ? "1" : "0",
+                mute: autoplay ? "1" : "0",
+                playsinline: "1",
+                rel: "0"
+            });
+
+            if (autoplay) {
+                parameters.set("loop", "1");
+                parameters.set("playlist", videoID);
+            }
+
+            return (
+                "https://www.youtube-nocookie.com/embed/" +
+                videoID +
+                "?" +
+                parameters.toString()
+            );
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+
+    /* ==============================
+    CREATE VIDEO MEDIA
+    ============================== */
+
+    function createMissionMedia(source, title, autoplay = false) {
+
+        const youtubeURL = getYouTubeEmbedURL(
+            source,
+            autoplay
+        );
+
+        // YOUTUBE VIDEO
+
+        if (youtubeURL) {
+
+            const iframe = document.createElement("iframe");
+
+            iframe.src = youtubeURL;
+            iframe.title = title;
+
+            iframe.allow =
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+            iframe.referrerPolicy =
+                "strict-origin-when-cross-origin";
+
+            iframe.allowFullscreen = true;
+
+            return iframe;
+
+        }
+
+        // LOCAL VIDEO
+
+        const video = document.createElement("video");
+
+        video.src = source;
+
+        video.controls = !autoplay;
+        video.autoplay = autoplay;
+        video.muted = autoplay;
+        video.loop = autoplay;
+
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        video.setAttribute("aria-label", title);
+
+        return video;
+
+    }
+
+
+    /* ==============================
+    GENERIC MEDIA CAROUSEL
+    ============================== */
+
+    function createMissionCarousel(
+        container,
+        mediaItems,
+        carouselName
+    ) {
+
+        container.innerHTML = "";
+
+        if (!mediaItems || mediaItems.length === 0) {
+
+            container.textContent =
+                "No " + carouselName + " available.";
+
+            return;
+
+        }
+
+        let currentIndex = 0;
+
+        const display = document.createElement("div");
+
+        display.className = "mission-media-display";
+
+        container.appendChild(display);
+
+
+        // CREATE MEDIA
+
+        function showMedia() {
+
+            display.innerHTML = "";
+
+            const item = mediaItems[currentIndex];
+
+            const media = createMissionMedia(
+                item.source,
+                item.title,
+                item.autoplay === true
+            );
+
+            display.appendChild(media);
+
+            updateNavigation();
+
+        }
+
+
+        // NAVIGATION
+
+        let previousButton = null;
+        let nextButton = null;
+        let counter = null;
+
+        function updateNavigation() {
+
+            if (mediaItems.length <= 1) return;
+
+            counter.textContent =
+                (currentIndex + 1) + " / " + mediaItems.length;
+
+        }
+
+
+        if (mediaItems.length > 1) {
+
+            previousButton = document.createElement("button");
+
+            previousButton.type = "button";
+            previousButton.className =
+                "mission-media-arrow previous";
+
+            previousButton.textContent = "❮";
+            previousButton.setAttribute(
+                "aria-label",
+                "Previous " + carouselName
+            );
+
+
+            nextButton = document.createElement("button");
+
+            nextButton.type = "button";
+            nextButton.className =
+                "mission-media-arrow next";
+
+            nextButton.textContent = "❯";
+            nextButton.setAttribute(
+                "aria-label",
+                "Next " + carouselName
+            );
+
+
+            previousButton.addEventListener("click", () => {
+
+                currentIndex--;
+
+                if (currentIndex < 0) {
+                    currentIndex = mediaItems.length - 1;
+                }
+
+                showMedia();
+
+            });
+
+
+            nextButton.addEventListener("click", () => {
+
+                currentIndex++;
+
+                if (currentIndex >= mediaItems.length) {
+                    currentIndex = 0;
+                }
+
+                showMedia();
+
+            });
+
+
+            container.appendChild(previousButton);
+            container.appendChild(nextButton);
+
+
+            counter = document.createElement("div");
+
+            counter.className = "mission-media-counter";
+
+            container.appendChild(counter);
+
+        }
+
+
+        showMedia();
+
+    }
+
+
+    /* ==============================
+    MISSION INTRODUCTION MEDIA
+    ============================== */
+
+    function generateMissionIntroduction(game) {
+
+        const mediaItems = [];
+
+        if (
+            typeof game.mainVideo === "string" &&
+            game.mainVideo.trim() !== ""
+        ) {
+
+            mediaItems.push({
+
+                source: game.mainVideo,
+
+                title: game.title + " main video",
+
+                autoplay: true
+
+            });
+
+        }
+
+        if (
+            typeof game.trailer === "string" &&
+            game.trailer.trim() !== ""
+        ) {
+
+            mediaItems.push({
+
+                source: game.trailer,
+
+                title: game.title + " trailer",
+
+                autoplay: false
+
+            });
+
+        }
+
+        createMissionCarousel(
+            missionIntroductionCarousel,
+            mediaItems,
+            "mission introduction videos"
+        );
+
+    }
+
+
+    /* ==============================
+    MISSION RECORDINGS
+    ============================== */
+
+    function generateMissionRecordings(game) {
+
+        const mediaItems = Array.isArray(game.gameplays)
+            ? game.gameplays.filter(
+                source =>
+                    typeof source === "string" &&
+                    source.trim() !== ""
+            ).map((source, index) => ({
+
+                source: source,
+
+                title:
+                    game.title +
+                    " gameplay " +
+                    (index + 1),
+
+                autoplay: false
+
+            }))
+            : [];
+
+        createMissionCarousel(
+            missionRecordingsCarousel,
+            mediaItems,
+            "mission recordings"
+        );
+
+    }
+
+
+
     // ==============================
     // SELECT MISSION
     // ==============================
@@ -296,6 +725,13 @@ document.addEventListener("DOMContentLoaded", () => {
         missionMainImage.src = game.mainImage;
 
         missionMainImage.alt = game.title;
+
+        missionMainImage.onclick = () => {
+            openMissionLightbox(
+                game.mainImage,
+                game.title
+            );
+        };
 
         missionMainImage.onerror = () => {
 
@@ -355,19 +791,28 @@ document.addEventListener("DOMContentLoaded", () => {
         missionTeam.textContent =
             game.team || "Not specified";
 
-        missionYear.textContent =
-            game.yearDeveloped || "Not specified";
-
         missionGenre.textContent =
             game.genre || "Not specified";
 
+        missionEngine.textContent =
+            game.gameEngine || "Not specified";
+
+        missionPlatform.textContent =
+            game.platform || "Not specified";
+
+        // MISSION INTRODUCTION
+        generateMissionIntroduction(game);
 
         // ==============================
         // DOWNLOAD BUTTON
         // ==============================
+        
 
         generateDownloadButton(game);
 
+
+        // MISSION RECORDINGS
+        generateMissionRecordings(game);
 
         // ==============================
         // MISSION IMAGES
@@ -483,12 +928,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // GENERATE MISSION IMAGES
     // ==============================
 
+    
+    /* ==============================
+    GENERATE MISSION IMAGES
+    ============================== */
+
     function generateMissionImages(game) {
 
         missionImages.innerHTML = "";
 
-        if (!game.screenshots ||
-            game.screenshots.length === 0) {
+        const screenshots = Array.isArray(game.screenshots)
+            ? game.screenshots
+            : [];
+
+
+        if (screenshots.length === 0) {
 
             missionImages.textContent =
                 "No mission images available.";
@@ -498,23 +952,46 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        game.screenshots.forEach((screenshot, index) => {
+        screenshots.forEach((screenshot, index) => {
+
+            if (
+                typeof screenshot !== "string" ||
+                screenshot.trim() === ""
+            ) {
+                return;
+            }
 
             const image = document.createElement("img");
 
             image.src = screenshot;
 
             image.alt =
-                game.title + " mission image " + (index + 1);
+                game.title +
+                " mission image " +
+                (index + 1);
 
             image.className = "mission-image";
 
             image.loading = "lazy";
+
+
+            // OPEN IMAGE OVERLAY
+
+            image.addEventListener("click", () => {
+
+                openMissionLightbox(
+                    screenshot,
+                    image.alt
+                );
+
+            });
+
 
             missionImages.appendChild(image);
 
         });
 
     }
+
 
 });

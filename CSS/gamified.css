@@ -641,11 +641,14 @@ body::before {
 .mission-project-info {
     display: grid;
 
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
 
-    gap: 20px;
+    gap: 30px 40px;
 
     margin-bottom: 30px;
+
+    padding: 20px 25px;
 }
 
 
@@ -782,7 +785,7 @@ body::before {
     }
 
     .mission-project-info {
-        gap: 12px;
+        gap: 20px;
     }
 
     #mission-title {
@@ -862,7 +865,24 @@ body::before {
     }
 
     .mission-project-info {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 15px;
+        padding: 15px 5px;
+    }
+
+    .mission-introduction h2,
+    .mission-recordings-section h2 {
+        font-size: 18px;
+    }
+
+    .mission-media-arrow {
+        width: 35px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+    .mission-lightbox {
+        padding: 10px;
     }
 
     #mission-title {
@@ -1250,4 +1270,187 @@ body::before {
         font-size: 18px;
     }
 
+}
+
+
+
+
+
+
+
+/* ==============================
+   MISSION INTRODUCTION
+============================== */
+
+.mission-introduction,
+.mission-recordings-section {
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.mission-introduction h2,
+.mission-recordings-section h2 {
+    color: white;
+    font-size: 23px;
+    letter-spacing: 2px;
+
+    padding: 15px 20px;
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        to right,
+        rgba(0, 150, 220, 0.5),
+        transparent
+    );
+
+    border-left: 4px solid rgba(0, 150, 220, 0.9);
+}
+
+
+/* ==============================
+   MEDIA CAROUSEL
+============================== */
+
+.mission-media-carousel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.mission-media-display {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    position: relative;
+    overflow: hidden;
+
+    background: black;
+    border-radius: 10px;
+}
+
+.mission-media-display video,
+.mission-media-display iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    object-fit: contain;
+}
+
+
+/* CAROUSEL ARROWS */
+
+.mission-media-arrow {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    z-index: 5;
+
+    width: 45px;
+    height: 55px;
+
+    border: 1px solid rgba(0, 180, 255, 0.7);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    color: white;
+    font-size: 30px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.mission-media-arrow:hover {
+    background: rgba(0, 150, 220, 0.9);
+}
+
+.mission-media-arrow.previous {
+    left: 10px;
+}
+
+.mission-media-arrow.next {
+    right: 10px;
+}
+
+
+/* MEDIA COUNTER */
+
+.mission-media-counter {
+    color: #cccccc;
+    font-size: 13px;
+
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ==============================
+   MISSION RECORDINGS
+============================== */
+
+.mission-recordings-section {
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+
+/* ==============================
+   CLICKABLE MISSION IMAGES
+============================== */
+
+.mission-image,
+.mission-main-image {
+    cursor: pointer;
+}
+
+
+/* ==============================
+   IMAGE LIGHTBOX
+============================== */
+
+.mission-lightbox {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.95);
+
+    cursor: zoom-out;
+
+    animation: lightboxFade 0.25s ease;
+}
+
+.mission-lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    box-shadow: 0 0 30px rgba(0, 150, 220, 0.25);
+}
+
+@keyframes lightboxFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

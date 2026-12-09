@@ -140,57 +140,75 @@ document.addEventListener("DOMContentLoaded", async () => {
     // CREATE VIDEO OR YOUTUBE EMBED
     // ==============================
 
-    function createMedia(source, title, isMain = false) {
+    
+function createMedia(source, title, isMain = false) {
 
-        const youtubeURL = getYouTubeEmbedURL(source);
+    const youtubeURL = getYouTubeEmbedURL(source);
 
-        // YouTube video
+    // YouTube video
+    if (youtubeURL) {
 
-        if (youtubeURL) {
+        const iframe = document.createElement("iframe");
 
-            const iframe = document.createElement("iframe");
+        const embedURL = new URL(youtubeURL);
 
-            iframe.src = youtubeURL;
-            iframe.title = title;
+        embedURL.searchParams.set("autoplay", isMain ? "1" : "0");
+        embedURL.searchParams.set("mute", isMain ? "1" : "0");
+        embedURL.searchParams.set("controls", isMain ? "0" : "1");
+        embedURL.searchParams.set("playsinline", "1");
+        embedURL.searchParams.set("rel", "0");
 
-            iframe.className = isMain
-                ? "main-game-embed"
-                : "game-video-embed";
+        if (isMain) {
+            embedURL.searchParams.set("loop", "1");
 
-            iframe.allow =
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            const videoID = youtubeURL.split("/embed/")[1];
 
-            iframe.referrerPolicy =
-                "strict-origin-when-cross-origin";
-
-            iframe.allowFullscreen = true;
-
-            return iframe;
-
+            embedURL.searchParams.set("playlist", videoID);
         }
 
-        // Local video
+        iframe.src = embedURL.toString();
+        iframe.title = title;
 
-        const video = document.createElement("video");
+        iframe.className = isMain
+            ? "main-game-embed"
+            : "game-video-embed";
 
-        video.src = source;
-        video.controls = true;
-        video.preload = "metadata";
-        video.playsInline = true;
+        iframe.allow =
+            "autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
-        video.className = isMain
-            ? "main-game-video"
-            : "game-video";
+        iframe.referrerPolicy =
+            "strict-origin-when-cross-origin";
 
-        video.setAttribute("aria-label", title);
+        iframe.allowFullscreen = true;
 
-        if (isMain && game.mainImage) {
-            video.poster = game.mainImage;
-        }
+        return iframe;
+    }
+
+    // Local video
+    const video = document.createElement("video");
+
+    video.src = source;
+    video.preload = "metadata";
+    video.playsInline = true;
+
+    video.controls = !isMain;
+    video.autoplay = isMain;
+    video.muted = isMain;
+    video.loop = isMain;
+
+    video.className = isMain
+        ? "main-game-video"
+        : "game-video";
+
+    video.setAttribute("aria-label", title);
+
+    if (isMain && game.mainImage) {
+        video.poster = game.mainImage;
+    }
 
         return video;
-
     }
+
 
 
     // ==============================
@@ -344,6 +362,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // GAMEPLAY VIDEOS
     // ==============================
 
+    
     const gameplaySection =
         document.querySelector("#gameplay-section");
 
@@ -362,16 +381,97 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         gameplaySection.hidden = false;
 
-        gameplays.forEach((source, index) => {
+        // Only one gameplay video
+        if (gameplays.length === 1) {
 
             const gameplay = createMedia(
-                source,
-                game.title + " gameplay " + (index + 1)
+                gameplays[0],
+                game.title + " gameplay 1"
             );
 
             gameplayContainer.appendChild(gameplay);
 
-        });
+        }
+
+        // Multiple gameplay videos
+        else {
+
+            let currentIndex = 0;
+            let currentMedia = null;
+
+            gameplayContainer.classList.add("gameplay-carousel");
+
+            const previousButton = document.createElement("button");
+            previousButton.className = "gameplay-arrow";
+            previousButton.textContent = "❮";
+            previousButton.setAttribute("aria-label", "Previous gameplay video");
+
+            const nextButton = document.createElement("button");
+            nextButton.className = "gameplay-arrow";
+            nextButton.textContent = "❯";
+            nextButton.setAttribute("aria-label", "Next gameplay video");
+
+            const stage = document.createElement("div");
+            stage.className = "gameplay-stage";
+
+            function disposeMedia(media) {
+
+                if (!media) return;
+
+                if (media.tagName === "VIDEO") {
+                    media.pause();
+                    media.removeAttribute("src");
+                    media.load();
+                }
+
+                else if (media.tagName === "IFRAME") {
+                    media.src = "about:blank";
+                }
+
+            }
+
+            function showGameplay(index) {
+
+                // Stop previous video
+                disposeMedia(currentMedia);
+
+                currentIndex = index;
+
+                // Create selected video
+                currentMedia = createMedia(
+                    gameplays[currentIndex],
+                    game.title + " gameplay " + (currentIndex + 1)
+                );
+
+                stage.innerHTML = "";
+                stage.appendChild(currentMedia);
+            }
+
+            previousButton.addEventListener("click", () => {
+
+                const newIndex =
+                    (currentIndex - 1 + gameplays.length) % gameplays.length;
+
+                showGameplay(newIndex);
+
+            });
+
+            nextButton.addEventListener("click", () => {
+
+                const newIndex =
+                    (currentIndex + 1) % gameplays.length;
+
+                showGameplay(newIndex);
+
+            });
+
+            gameplayContainer.appendChild(previousButton);
+            gameplayContainer.appendChild(stage);
+            gameplayContainer.appendChild(nextButton);
+
+            showGameplay(0);
+
+        }
 
     }
 
@@ -382,10 +482,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 
+
     // ==============================
     // GAME SCREENSHOTS
     // ==============================
 
+    
     const screenshotContainer =
         document.querySelector("#game-screenshots");
 
@@ -395,6 +497,39 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? game.screenshots
         : [];
 
+    // Create lightbox
+    const lightbox = document.createElement("div");
+
+    lightbox.className = "screenshot-lightbox";
+    lightbox.hidden = true;
+
+    const lightboxImage = document.createElement("img");
+
+    lightboxImage.className = "lightbox-image";
+
+    lightbox.appendChild(lightboxImage);
+
+    document.body.appendChild(lightbox);
+
+    // Clicking anywhere closes the overlay
+    lightbox.addEventListener("click", () => {
+
+        lightbox.hidden = true;
+        lightboxImage.src = "";
+
+    });
+
+    // Keyboard close support
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+            lightbox.hidden = true;
+            lightboxImage.src = "";
+        }
+
+    });
+
+    // Generate screenshots
     screenshots.forEach((screenshot, index) => {
 
         if (!screenshot || !screenshot.trim()) return;
@@ -406,8 +541,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         image.classList.add("game-screenshot");
 
+        // Open image overlay
+        image.addEventListener("click", () => {
+
+            lightboxImage.src = screenshot;
+            lightboxImage.alt = image.alt;
+
+            lightbox.hidden = false;
+
+        });
+
         screenshotContainer.appendChild(image);
 
     });
+
 
 });

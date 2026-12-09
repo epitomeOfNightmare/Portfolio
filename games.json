@@ -41,15 +41,15 @@
     {
         "id": "galaxy-duel",
         "mainImage": "Assets/Images/Galaxy_Duel/GD_main.jpg",
-        "mainVideo": "",
-        "trailer": "",
+        "mainVideo": "Assets/Videos/Galaxy_Duel_Trailer.mp4",
+        "trailer": "Assets/Videos/Galaxy_Duel_Trailer.mp4",
 
         "title": "Galaxy Duel",
         "role": "Lead Programmer",
         "team": "Team of 5",
         "yearDeveloped": "2025",
         "gameEngine": "Unity",
-        "platform": "PC",
+        "platform": "Mobile",
         "gameEvent": "",
         "genre": "Turn Based Combat",
         "isHighlight": true,
@@ -65,7 +65,8 @@
             "Assets/Images/Galaxy_Duel/GD_05.jpg"
         ],
         "gameplays": [
-            ""
+            "https://www.youtube.com/watch?v=15M7d0yX1KU",
+            "Assets/Videos/Test.mp4"
         ],
 
         "downloadType": "release",
