@@ -146,7 +146,7 @@ body::before {
     isolation: isolate;
 
     width: 100%;
-    min-height: 450px;
+    min-height: 600px;
 
     margin: 40px 0;
     padding: 80px 8%;

@@ -71,7 +71,7 @@ body::before {
 .menu-panel {
     position: relative;
 
-    width: 35%;
+    width: 25%;
     height: 100%;
 
     flex-shrink: 0;
@@ -82,7 +82,7 @@ body::before {
 
     overflow: hidden;
 
-    background-image: url("../Assets/Images/Test1.png");
+    background-image: url("../Assets/Images/blue_red_ring.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -397,7 +397,7 @@ body::before {
 .main-display {
     position: relative;
 
-    width: 65%;
+    width: 75%;
     height: 100%;
 
     padding: 40px;

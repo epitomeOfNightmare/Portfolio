@@ -2,7 +2,7 @@
     {
         "id": "core-sentinel",
         "mainImage": "Assets/Images/Core_Sentinel/CS_main.jpg",
-        "mainVideo": "",
+        "mainVideo": "https://www.youtube.com/watch?v=4N2ouQQCfjA",
         "trailer": "",
 
         "title": "Core Sentinel",
@@ -32,7 +32,7 @@
             "Assets/Images/Core_Sentinel/CS_11.jpg"
         ],
         "gameplays": [
-            ""
+            "https://www.youtube.com/watch?v=9MBdLfsH22w"
         ],
 
         "downloadType": "release",
@@ -65,8 +65,7 @@
             "Assets/Images/Galaxy_Duel/GD_05.jpg"
         ],
         "gameplays": [
-            "https://www.youtube.com/watch?v=15M7d0yX1KU",
-            "Assets/Videos/Test.mp4"
+            ""
         ],
 
         "downloadType": "release",
@@ -75,7 +74,7 @@
     {
         "id": "dungeon-escape",
         "mainImage": "Assets/Images/Dungeon_Escape/DE_main.jpg",
-        "mainVideo": "",
+        "mainVideo": "https://www.youtube.com/watch?v=qMHbiG4Vpnw",
         "trailer": "",
 
         "title": "Dungeon Escape",
@@ -99,7 +98,7 @@
             "Assets/Images/Dungeon_Escape/DE_05.jpg"
         ],
         "gameplays": [
-            ""
+            "https://www.youtube.com/watch?v=qMHbiG4Vpnw"
         ],
 
         "downloadType": "release",
@@ -108,7 +107,7 @@
     {
         "id": "containment-escape",
         "mainImage": "Assets/Images/Containment_Escape/CE_main.jpg",
-        "mainVideo": "",
+        "mainVideo": "https://www.youtube.com/watch?v=7ZEMo4t4BUE",
         "trailer": "",
 
         "title": "Containment Escape",
@@ -131,7 +130,7 @@
             "Assets/Images/Containment_Escape/CE_04.jpg"
         ],
         "gameplays": [
-            ""
+            "https://www.youtube.com/watch?v=d9f2M2CLZQY"
         ],
 
         "downloadType": "release",

@@ -169,22 +169,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         description.className = "highlight-description";
         description.textContent = game.shortDescription;
 
-        // Assemble text
-        text.appendChild(title);
-        text.appendChild(category);
-        text.appendChild(categoryText);
-        text.appendChild(role);
-        text.appendChild(description);
-
         // View Details button
         const button = document.createElement("a");
         button.textContent = "VIEW DETAILS";
         button.href = `simplified_game_detail.html?game=${encodeURIComponent(game.id)}`;
         button.className = "game-button";
 
+        // Assemble text
+        text.appendChild(title);
+        text.appendChild(category);
+        text.appendChild(categoryText);
+        text.appendChild(role);
+        text.appendChild(description);
+        text.appendChild(button);
+
         // Assemble project section
         content.appendChild(text);
-        content.appendChild(button);
 
         section.appendChild(background);
         section.appendChild(overlay);
